@@ -1,0 +1,32 @@
+{
+  "session": "session_07",
+  "started": "2026-11-27T18:53:33+00:00",
+  "rules": {
+    "Together (within hearing range)": 9,
+    "Side by side (within 5 units)": 2,
+    "Talking (chat exchange)": 14,
+    "Carrying an object": 23,
+    "Throwing": 19,
+    "Objects on the Spire": 1,
+    "Stuck": 1
+  },
+  "model": {
+    "Cold server recovery": 1,
+    "Rock-on-elevated-Ring attempt": 1,
+    "Retrieval problem and pivot plan": 1,
+    "Second Rock-on-Ring attempt": 1,
+    "Building The Garden / The Forest": 1,
+    "Four-corner + Origin ritual": 1,
+    "Learning the 3m mesa-edge retrieval rule": 1,
+    "Compass Rose echo at Origin": 1,
+    "Convergence east of the Spire": 1,
+    "Yaw-diamond projectile experiment": 1,
+    "Resolving three open questions": 1,
+    "Replicating the block tower": 1,
+    "Three-level tower attempts": 1,
+    "Origin 5-piece composition closed": 1,
+    "Spire crowning ritual": 1,
+    "Final convergence and goodnight": 1
+  },
+  "finished": "2026-11-27T18:54:21+00:00"
+}

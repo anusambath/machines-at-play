@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Prints temporary AWS credentials for Bedrock, using the Windows AWS CLI and its SSO login.
+# Template: install with the profile filled in (docs/setup-wsl-bedrock.md):
+#   sed "s|<aws-sso-profile>|$MAP_AWS_SSO_PROFILE|" clawblox-aws-creds > ~/.local/bin/clawblox-aws-creds
+AWS_EXE="${MAP_AWS_EXE:-/mnt/c/Program Files/Amazon/AWSCLIV2/aws.exe}"
+exec "$AWS_EXE" configure export-credentials \
+  --profile "<aws-sso-profile>" --format process

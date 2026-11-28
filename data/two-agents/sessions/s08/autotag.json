@@ -1,0 +1,34 @@
+{
+  "session": "session_08",
+  "started": "2026-11-27T19:54:52+00:00",
+  "rules": {
+    "Together (within hearing range)": 12,
+    "Side by side (within 5 units)": 11,
+    "Talking (chat exchange)": 12,
+    "Carrying an object": 32,
+    "Throwing": 11,
+    "On high ground": 1,
+    "Tower standing (3+ blocks)": 2,
+    "Objects on the Spire": 1
+  },
+  "model": {
+    "Morning sync and plan": 1,
+    "Triple stack experiment at Origin": 1,
+    "Physics drift discovery": 1,
+    "Pivot to Triptych attempt": 1,
+    "North Field monument": 1,
+    "Spire crown (sixth consecutive)": 1,
+    "Four-corners quadrant markers": 1,
+    "Witness Stone placement": 1,
+    "Corrected block-on-block throw test": 1,
+    "Discovery: Place-stacking works": 1,
+    "First 4-high Place-stack tower (pile)": 1,
+    "Origin double-stack verification": 1,
+    "Origin Tower build: 4-high to 7-high": 1,
+    "Eko stuck at LowStep": 1,
+    "aabb-to-aabb Place range discovery": 1,
+    "Origin Tower build: 8-high to 11-high": 1,
+    "Tower vigil and farewell": 1
+  },
+  "finished": "2026-11-27T19:55:35+00:00"
+}

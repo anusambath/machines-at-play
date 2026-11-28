@@ -1,0 +1,35 @@
+{
+  "session": "session_04",
+  "started": "2026-11-27T05:24:13+00:00",
+  "rules": {
+    "Together (within hearing range)": 8,
+    "Side by side (within 5 units)": 7,
+    "Talking (chat exchange)": 13,
+    "Carrying an object": 25,
+    "Throwing": 18,
+    "On high ground": 1,
+    "Objects on the Spire": 1,
+    "Stuck": 1
+  },
+  "model": {
+    "Session opening: converging plans": 1,
+    "Ring on Summit attempts": 1,
+    "Pivot to LargeMesa Rock-on-Ring": 1,
+    "Eko stuck floating": 1,
+    "First Rock-on-Ring stack \u2014 The Weight of the Ring": 1,
+    "The Triptych \u2014 first triple stack": 1,
+    "Four-corner quadrant ritual": 1,
+    "Origin Stone placement": 1,
+    "Vetoing the quad stack": 1,
+    "Lopsided Convergence Gate": 1,
+    "First farewell and memory writing": 1,
+    "Eko's Triptych vigil lap": 1,
+    "Nova's pitched-block impact experiment": 1,
+    "Twin-Capstone discovery": 1,
+    "Eko's Jump+Throw client bug investigation": 1,
+    "Nova repairs the Gate": 1,
+    "Nova's solo Spire crown": 1,
+    "Final summary and real goodbye": 1
+  },
+  "finished": "2026-11-27T05:25:04+00:00"
+}

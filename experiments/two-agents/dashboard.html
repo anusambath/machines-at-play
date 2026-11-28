@@ -1,0 +1,647 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Two agents, one island</title>
+<style>
+:root{--eko:#e53935;--nova:#1e5ee8;--bg:#0f1420;--panel:#171d2b;--line:#2a3247;--fg:#e6e9f0;--dim:#8a93a8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:13px/1.4 system-ui,sans-serif}
+#app{display:grid;height:100vh;grid-template-rows:40px minmax(0,58fr) 74px minmax(0,42fr);grid-template-columns:62fr 38fr;gap:6px;padding:6px}
+header{grid-column:1/3;display:flex;align-items:center;gap:12px}
+header h1{font-size:15px;margin:0 8px 0 0}
+.eko{color:var(--eko)} .nova{color:var(--nova)}
+select,button,input{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font:inherit}
+button{cursor:pointer} button:hover{border-color:#4a5677}
+.pill{padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600}
+.pill.live{background:#1a7f37} .pill.replay{background:#3d4766} .pill.done{background:#3d4766}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.box h2{font-size:12px;margin:0;padding:6px 10px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;text-transform:uppercase;letter-spacing:.04em;color:var(--dim)}
+#world{grid-column:1}
+#world{position:relative}
+#world iframe{flex:1;border:0;width:100%;height:100%;background:#000}
+.viewbtns{margin-left:auto;display:flex;gap:4px}
+.viewbtns button{padding:2px 8px;font-size:11px;text-transform:none;letter-spacing:0}
+.viewbtns button.on{background:#2b3550;border-color:#56628a}
+.viewbtns button.eko.on{border-color:var(--eko)} .viewbtns button.nova.on{border-color:var(--nova)}
+.hint{position:absolute;left:8px;bottom:8px;padding:3px 8px;border-radius:5px;background:rgba(15,20,32,.75);color:#c3cbe0;font-size:11px;pointer-events:none}
+#world .empty{flex:1;display:flex;align-items:center;justify-content:center;color:var(--dim)}
+#chat{grid-column:2}
+.feed{flex:1;overflow:auto;padding:8px 10px}
+.msg{margin:0 0 8px}
+.msg .meta{font-size:11px;color:var(--dim)}
+.msg .who{font-weight:700}
+.msg.unheard .text{opacity:.55}
+.msg.notice{padding:4px 8px;border:1px solid #f0c419;border-radius:6px;background:#2a2615}
+.who.island{color:#f0c419}
+.msg .text{white-space:pre-wrap;word-break:break-word}
+#bar{grid-column:1/3;display:flex;align-items:center;gap:10px;padding:0 10px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+#bar{position:relative}
+#tl{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+#tl input[type=range]{width:100%;margin:0}
+#btrack{position:relative;height:28px;background:#10151f;border-radius:3px;margin:0 7px;
+  background-image:linear-gradient(#10151f 9px,#1a2030 9px,#1a2030 10px,#10151f 10px,#10151f 18px,#1a2030 18px,#1a2030 19px,#10151f 19px)}
+#btrack .b{position:absolute;height:8px;border-radius:2px;cursor:pointer;opacity:.9;min-width:3px}
+#btrack .b.lane-user{top:0.5px}
+#btrack .b.lane-model{top:10px;opacity:.75}
+#btrack .b.lane-rule{top:19.5px;opacity:.6}
+.lanes{display:flex;flex-direction:column;font-size:9px;line-height:9.4px;color:var(--dim);text-align:right;margin-top:-1px}
+.src{font-size:10px;padding:0 5px;border-radius:8px;background:#2b3550;color:#c3cbe0;margin-left:4px}
+.src.auto-rule{background:#3a3a2a} .src.auto-model{background:#23402e}
+.autotoggles{display:flex;flex-direction:column;font-size:11px;line-height:14px}
+#btrack .b:hover{opacity:1;outline:1px solid #fff}
+#btrack .pending{position:absolute;top:0;height:12px;background:rgba(255,255,255,.25);border:1px dashed #fff;border-radius:2px;pointer-events:none}
+#btrack .empty{position:absolute;left:4px;top:-1px;font-size:10px;color:var(--dim)}
+.tagbtns{display:flex;gap:4px}
+.tagbtns button{padding:3px 7px;font-size:12px}
+.pop{position:absolute;bottom:62px;right:8px;z-index:10;background:#1c2335;border:1px solid #56628a;border-radius:8px;padding:10px;width:380px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.pop h3{margin:0 0 8px;font-size:13px}
+.pop label{display:block;margin:6px 0 2px;color:var(--dim);font-size:11px}
+.pop input[type=text],.pop textarea{width:100%}
+.pop textarea{height:54px;resize:vertical;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;font:inherit;padding:4px 8px}
+.pop .row{display:flex;gap:8px;align-items:center;margin-top:8px}
+.pop .err{color:#ff6b6b;font-size:12px}
+#taglist{width:520px;max-height:50vh;overflow:auto}
+#taglist .t{display:grid;grid-template-columns:12px 92px 1fr auto;gap:8px;align-items:start;padding:5px 0;border-bottom:1px solid var(--line)}
+#taglist .sw{width:12px;height:12px;border-radius:2px;margin-top:3px}
+#taglist .tags{color:var(--dim);font-size:11px}
+#bar .time{font-variant-numeric:tabular-nums;min-width:110px;text-align:center}
+#agents{grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;gap:6px;min-height:0}
+.tabs{display:flex;gap:4px;margin-left:auto}
+.tabs button{padding:2px 8px;font-size:11px;text-transform:none;letter-spacing:0}
+.tabs button.on{background:#2b3550;border-color:#56628a}
+.item{margin:0 0 6px;padding:4px 6px;border-left:3px solid transparent;border-radius:3px}
+.item .meta{font-size:11px;color:var(--dim)}
+.item pre{margin:2px 0 0;white-space:pre-wrap;word-break:break-word;font:12px/1.35 ui-monospace,Consolas,monospace}
+.item.thinking{border-left-color:#7d6bd6;color:#cfc8f5}
+.item.text{border-left-color:#4caf50}
+.item.tool{border-left-color:#d9a441}
+.item.result{border-left-color:#3d4766;color:var(--dim)}
+.item.user{border-left-color:#888;color:var(--dim)}
+.mem{display:grid;grid-template-columns:200px 1fr;min-height:0;flex:1}
+.mem .list{overflow:auto;border-right:1px solid var(--line);padding:6px}
+.mem .list div{padding:3px 6px;border-radius:4px;cursor:pointer;word-break:break-all}
+.mem .list div:hover{background:#222a3d}
+.mem .list div.sel{background:#2b3550}
+.mem .list div.fresh{box-shadow:inset 3px 0 0 #f0c419}
+.mem .list .sz{color:var(--dim);font-size:11px}
+.mem .view{overflow:auto;padding:8px 10px;white-space:pre-wrap;word-break:break-word;font:12px/1.4 ui-monospace,Consolas,monospace}
+.dim{color:var(--dim)}
+.mem .view.ep{font:13px/1.45 system-ui,sans-serif}
+.mem .view.md{white-space:normal;font:13px/1.5 system-ui,sans-serif}
+.md h1{font-size:17px;margin:4px 0 8px} .md h2{font-size:15px;margin:14px 0 6px;color:#dfe4f0}
+.md h3{font-size:13px;margin:12px 0 4px;color:#cfd6e6} .md h4,.md h5,.md h6{font-size:12px;margin:10px 0 4px}
+.md p{margin:6px 0} .md ul,.md ol{margin:4px 0 6px;padding-left:20px} .md li{margin:2px 0}
+.md code{font:12px ui-monospace,Consolas,monospace;background:#222a3d;padding:1px 4px;border-radius:3px}
+.md pre{background:#10151f;padding:8px;border-radius:5px;overflow:auto} .md pre code{background:none;padding:0}
+.md table{border-collapse:collapse;margin:6px 0;font-size:12px} .md th,.md td{border:1px solid var(--line);padding:3px 6px}
+.md th{background:#222a3d} .md blockquote{margin:6px 0;padding:2px 10px;border-left:3px solid #56628a;color:#c3cbe0}
+.md hr{border:0;border-top:1px solid var(--line);margin:10px 0} .md a{color:#7fb2ff}
+.viewmode{position:sticky;top:0;float:right;font-size:11px;padding:1px 6px;margin:0 0 4px 6px}
+.ep-entry{margin:0 0 12px;padding:6px 10px;border-left:3px solid #7d6bd6;background:#1b2132;border-radius:4px}
+.ep-entry .when{font-size:11px;color:var(--dim)}
+.ep-entry .sum{font-weight:600;margin:2px 0 4px}
+.ep-entry .det{white-space:pre-wrap;color:#cdd3e1}
+.ep-entry .extra{font-size:11px;color:var(--dim);margin-top:4px}
+.ep-entry.bad{border-left-color:#cf222e;font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.divider{margin:10px 0 8px;padding:3px 8px;border-radius:4px;background:#232c42;color:#c3cbe0;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.divider:first-child{margin-top:0}
+</style></head>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<body><div id="app">
+<header>
+  <h1>Two agents, one island &mdash; <span class="eko">Eko</span> &amp; <span class="nova">Nova</span></h1>
+  <select id="session"></select><span id="mode" class="pill"></span>
+  <span id="status" class="dim"></span>
+  <span style="margin-left:auto" class="dim">Chat is proximity (heard within 30 units). Faded messages were not heard.</span>
+</header>
+<section id="world" class="box"><h2>Island
+  <span class="viewbtns">
+    <button data-view="overview" class="on" title="Whole island; you move the camera">Overview</button>
+    <button data-view="eko" class="eko" title="Keep the camera on Eko">Follow Eko</button>
+    <button data-view="nova" class="nova" title="Keep the camera on Nova">Follow Nova</button>
+  </span></h2>
+  <div class="empty" id="world-empty">Loading…</div>
+  <div class="hint" id="view-hint">drag: pan · right-drag or Shift+drag: rotate · wheel: zoom · W A S D: move (click the view first)</div>
+</section>
+<section id="chat" class="box"><h2>Chat</h2><div class="feed" id="chat-feed"></div></section>
+<section id="bar">
+  <button id="play">⏸</button>
+  <span class="time" id="clock">--:--</span>
+  <div id="tl"><input type="range" id="slider" min="0" max="1000" value="0">
+    <div style="display:flex;gap:4px"><div class="lanes"><span>you</span><span>model</span><span>rules</span></div><div id="btrack" style="flex:1"></div></div></div>
+  <span class="autotoggles" title="Automatic tags, made after each session">
+    <label><input type="checkbox" id="show-model" checked> model tags</label>
+    <label><input type="checkbox" id="show-rule" checked> rule tags</label>
+  </span>
+  <span class="dim" id="total">--:--</span>
+  <span class="tagbtns">
+    <button id="mark-start" title="Mark the start of a behavior at the current moment">⟦ start</button>
+    <button id="mark-end" title="Mark the end of a behavior at the current moment">end ⟧</button>
+    <button id="tag-open" title="Label the marked stretch">Tag…</button>
+    <button id="tag-list" title="All tags in this session">Tags (0)</button>
+  </span>
+  <div id="tagform" class="pop" hidden>
+    <h3>Tag a behavior <span class="dim" id="tag-range"></span></h3>
+    <label>Behavior (pick an existing one to add another occurrence)</label>
+    <input type="text" id="tag-label" list="tag-labels" placeholder="e.g. Race to the ring"><datalist id="tag-labels"></datalist>
+    <label>Tags, comma-separated</label>
+    <input type="text" id="tag-tags" placeholder="play, competition">
+    <label>Who took part</label>
+    <div><label style="display:inline;color:var(--eko)"><input type="checkbox" id="tag-eko" checked> Eko</label>
+      &nbsp; <label style="display:inline;color:var(--nova)"><input type="checkbox" id="tag-nova" checked> Nova</label></div>
+    <label>Note (optional)</label>
+    <textarea id="tag-note" placeholder="What happened"></textarea>
+    <div class="row"><button id="tag-save">Save</button><button id="tag-cancel">Cancel</button><span class="err" id="tag-err"></span></div>
+  </div>
+  <div id="taglist" class="pop" hidden></div>
+  <select id="speed"><option>1</option><option>2</option><option>4</option><option selected>8</option><option>16</option><option>32</option></select>
+  <label title="Jump over stretches where nothing moves"><input type="checkbox" id="skip-idle"> skip idle time</label>
+  <button id="follow" title="Keep panels scrolled to the latest item">follow ✓</button>
+</section>
+<section id="agents">
+  <div class="box" data-agent="eko"><h2><span class="eko">Eko</span><span class="tabs"></span></h2><div class="body feed"></div></div>
+  <div class="box" data-agent="nova"><h2><span class="nova">Nova</span><span class="tabs"></span></h2><div class="body feed"></div></div>
+</section>
+</div>
+<script>
+const AGENTS = { eko: 'Eko', nova: 'Nova' }
+const $ = (id) => document.getElementById(id)
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+const api = (p) => fetch(p, { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(p + ' ' + r.status); return r.json() })
+const fmtClock = (s) => { s = Math.max(0, Math.floor(s)); const m = Math.floor(s / 60); return `${m}:${String(s % 60).padStart(2, '0')}` }
+const hhmm = (t) => new Date(t * 1000).toISOString().slice(11, 19)
+// Times are shown as time since the recording started (same clock as the timeline); UTC on hover.
+const origin = () => (st.tb && st.tb.created) || st.start || 0
+const relTo = (t, o) => `<span title="${hhmm(t)} UTC">${fmtClock(t - o)}</span>`
+const rel = (t) => relTo(t, origin())
+
+const st = {
+  sessions: [], k: null, live: false, start: null, end: null, now: null,
+  tb: null, replayPort: null, info: null, chat: [], thinking: { eko: [], nova: [] },
+  tab: { eko: 'thinking', nova: 'thinking' }, mem: { eko: {}, nova: {} }, sel: { eko: null, nova: null },
+  follow: true, dragging: false, lastFetch: 0, lastMemFetch: 0,
+}
+
+function setupTabs() {
+  for (const a of Object.keys(AGENTS)) {
+    const box = document.querySelector(`[data-agent=${a}]`)
+    const tabs = box.querySelector('.tabs')
+    for (const [id, label] of [['thinking', 'Thinking'], ['memory', 'Memory'], ['shared', 'Shared']]) {
+      const b = document.createElement('button')
+      b.textContent = label
+      b.onclick = () => { st.tab[a] = id; st.lastMemFetch = 0; renderAgent(a, true) }
+      b.dataset.tab = id
+      tabs.appendChild(b)
+    }
+  }
+}
+
+async function loadSessions() {
+  const data = await api('/api/sessions')
+  st.sessions = data.sessions
+  const sel = $('session')
+  const cur = sel.value
+  sel.innerHTML = '<option value="live">● Follow live (moves to each new session)</option>' +
+    st.sessions.map((s) => `<option value="${s.session}">${esc(s.title)} — ${s.live ? 'LIVE' : esc(s.state)}</option>`).join('')
+  const live = st.sessions.find((s) => s.live)
+  sel.value = cur || (live ? 'live' : String((st.sessions[st.sessions.length - 1] || {}).session || 'live'))
+  return data
+}
+
+async function openSession(k) {
+  st.k = k
+  const s = st.sessions.find((x) => x.session === k)
+  st.live = !!(s && s.live)
+  st.chat = []; st.thinking = { eko: [], nova: [] }; st.mem = { eko: {}, nova: {} }; st.sel = { eko: null, nova: null }
+  st.info = null; st.tb = null; st.replayPort = null
+  $('mode').textContent = st.live ? 'LIVE' : 'REPLAY'
+  $('mode').className = 'pill ' + (st.live ? 'live' : 'replay')
+  $('bar').style.visibility = st.live ? 'hidden' : 'visible'
+  $('world').querySelector('iframe')?.remove()
+  $('world-empty').style.display = 'flex'
+  st.waiting = false
+  st.chatGroups = []
+  if (st.live) {
+    st.start = Date.parse(s.agent_started) / 1000
+    st.end = Date.parse(s.deadline) / 1000
+    if (s.spectator_url) mountWorld(s.spectator_url + '&viewport=1')
+    else $('world-empty').textContent = 'World is starting…'
+    // Same origin as replays (recording start), so live and replay times line up.
+    st.tb = await api(`/api/session/${k}/timebase`).catch(() => null)
+  } else {
+    $('world-empty').textContent = s && s.has_recording ? 'Starting the replay server…' : 'No recording for this session.'
+    if (!(s && s.has_recording)) return
+    st.tb = await api(`/api/session/${k}/timebase`)
+    const r = await api(`/api/session/${k}/replay`)
+    if (!r.up) { $('world-empty').textContent = r.reason || 'Replay server is not running.'; return }
+    st.replayPort = r.port
+    mountWorld(`http://localhost:${r.port}/?viewport=1`)
+    await post('/replay/speed?value=' + $('speed').value)
+  }
+  st.mark = { start: null, end: null }
+  $('tagform').hidden = true; $('taglist').hidden = true
+  await loadBehaviors()
+  st.lastFetch = 0
+}
+
+function mountWorld(url) {
+  const f = document.createElement('iframe')
+  f.src = url
+  f.allow = 'autoplay; fullscreen'
+  f.onload = () => setTimeout(sendView, 1500)
+  $('world-empty').style.display = 'none'
+  $('world').insertBefore(f, $('view-hint'))
+}
+
+// Camera: the view is another origin, so the choice is sent as a message the world's renderer
+// listens for. Re-sent now and then so it survives the view reloading itself.
+st.view = 'overview'
+function sendView() {
+  const f = $('world').querySelector('iframe')
+  if (f && f.contentWindow) f.contentWindow.postMessage({ type: 'duo:camera', target: st.view }, '*')
+}
+document.querySelectorAll('.viewbtns button').forEach((b) => {
+  b.onclick = () => {
+    st.view = b.dataset.view
+    document.querySelectorAll('.viewbtns button').forEach((x) => x.classList.toggle('on', x === b))
+    sendView()
+  }
+})
+setInterval(() => { if (st.view !== 'overview') sendView() }, 3000)
+
+const replayUrl = (p) => `http://localhost:${st.replayPort}${p}`
+const post = (p) => st.replayPort ? fetch(replayUrl(p), { method: 'POST' }).catch(() => {}) : Promise.resolve()
+
+function currentTime() {
+  if (st.live) return Date.now() / 1000
+  if (!st.info || !st.tb) return null
+  return st.tb.created + (st.info.current_tick - st.tb.first_tick) / st.tb.rate
+}
+
+async function tick() {
+  try {
+    if (!st.live && st.replayPort) {
+      st.info = await api(replayUrl('/replay/info'))
+      const span = st.tb.last_tick - st.tb.first_tick || 1
+      if (!st.dragging) $('slider').value = Math.round(((st.info.current_tick - st.tb.first_tick) / span) * 1000)
+      $('play').textContent = st.info.paused ? '▶' : '⏸'
+      $('skip-idle').checked = !!st.info.skip_idle
+      if (st.mark.start != null && st.mark.end == null) renderTrack()
+      $('clock').textContent = fmtClock((st.info.current_tick - st.tb.first_tick) / st.tb.rate)
+      $('total').textContent = fmtClock(span / st.tb.rate)
+    }
+    const now = currentTime()
+    st.now = now
+    if (now == null) return
+    const due = Date.now() - st.lastFetch > (st.live ? 4000 : 15000)
+    if (due) {
+      st.lastFetch = Date.now()
+      const [c, e, n] = await Promise.all([
+        api(`/api/session/${st.k}/chat`), api(`/api/session/${st.k}/thinking/eko`), api(`/api/session/${st.k}/thinking/nova`),
+      ])
+      st.chat = c.messages; st.thinking = { eko: e.items, nova: n.items }
+      // Following live: earlier sessions' chat stays above, under its own session divider.
+      const groups = []
+      if (st.followLive) {
+        for (const s of st.sessions.filter((x) => x.session < st.k)) {
+          if (!st.chatCache[s.session] && s.state === 'done') st.chatCache[s.session] = await api(`/api/session/${s.session}/chat`)
+          const g = st.chatCache[s.session]
+          if (g) groups.push({ k: s.session, origin: g.origin, messages: g.messages, past: true })
+        }
+      }
+      groups.push({ k: st.k, origin: c.origin || origin(), messages: c.messages, past: false })
+      st.chatGroups = groups
+    }
+    if (Date.now() - st.lastMemFetch > 3000) {
+      st.lastMemFetch = Date.now()
+      for (const a of Object.keys(AGENTS)) {
+        if (st.tab[a] === 'thinking') continue
+        const path = st.tab[a] === 'shared' ? `/api/session/${st.k}/shared?t=${now}` : `/api/session/${st.k}/memory/${a}?t=${now}`
+        st.mem[a] = (await api(path)).files
+      }
+    }
+    if (st.live) $('status').textContent = `${fmtClock(now - origin())} into the session (ends at ${fmtClock(st.end - origin())}) · ${hhmm(now)} UTC`
+    else $('status').textContent = `${hhmm(now)} UTC`
+    renderChat(now)
+    for (const a of Object.keys(AGENTS)) renderAgent(a)
+  } catch (err) {
+    $('status').textContent = String(err.message || err)
+  }
+}
+
+function stick(el, html, key) {
+  if (el.dataset.key === key) return
+  const atBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 40
+  el.innerHTML = html
+  el.dataset.key = key
+  if (st.follow || atBottom) el.scrollTop = el.scrollHeight
+}
+
+function renderChat(now) {
+  const total = (st.sessions.find((s) => s.session === st.k) || {}).title?.split('/')[1] || ''
+  let count = 0
+  const html = (st.chatGroups || []).map((g) => {
+    const msgs = g.past ? g.messages : g.messages.filter((m) => m.t <= now)
+    count += msgs.length
+    const head = `<div class="divider">Session ${g.k}${total ? ' of ' + total : ''}${g.origin ? ' · started ' + hhmm(g.origin).slice(0, 5) + ' UTC' : ''}${g.past ? ' · ended' : ''}</div>`
+    const body = msgs.map((m) => {
+      const cls = m.sender.toLowerCase()
+      const heard = m.notice ? `sent to ${esc(m.heard_by.join(' and '))}` : m.heard_by.length ? `heard by ${esc(m.heard_by.join(', '))}` : 'not heard'
+      return `<div class="msg ${m.notice ? 'notice' : m.heard_by.length ? '' : 'unheard'}"><div class="meta">${relTo(m.t, g.origin || origin())} · <span class="who ${cls}">${esc(m.sender)}</span> · ${heard}</div><div class="text">${esc(m.content)}</div></div>`
+    }).join('') || '<div class="dim">No chat yet.</div>'
+    return head + body
+  }).join('')
+  stick($('chat-feed'), html, `${st.k}:${(st.chatGroups || []).length}:${count}`)
+}
+
+function renderAgent(a, force = false) {
+  const box = document.querySelector(`[data-agent=${a}]`)
+  box.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === st.tab[a]))
+  const body = box.querySelector('.body')
+  const now = st.now
+  if (now == null) return
+  if (st.tab[a] === 'thinking') {
+    body.className = 'body feed'
+    const items = st.thinking[a].filter((x) => x.t <= now).slice(-120)
+    const html = `<div class="divider">Session ${st.k}</div>` + (items.map((x) => {
+      const label = x.kind === 'tool' ? esc(x.tool) : x.kind
+      return `<div class="item ${x.kind}"><div class="meta">${rel(x.t)} · ${label}</div><pre>${esc(x.text)}</pre></div>`
+    }).join('') || '<div class="dim">Nothing yet.</div>')
+    stick(body, html, `${st.k}:t:${items.length}${force ? ':' + Date.now() : ''}`)
+    return
+  }
+  const files = st.mem[a] || {}
+  const paths = Object.keys(files).sort((x, y) => rank(x) - rank(y) || x.localeCompare(y))
+  if (!st.sel[a] || !files[st.sel[a]]) st.sel[a] = paths.find((p) => /SEMANTIC_MEMORY|SHARED_MEMORY/.test(p)) || paths[0] || null
+  const sel = st.sel[a]
+  const key = `${st.k}:${st.tab[a]}:${sel}:${paths.map((p) => files[p].sha256).join(',')}`
+  if (body.dataset.key === key && !force) return
+  body.className = 'body mem'
+  body.dataset.key = key
+  body.innerHTML = `<div class="list">${paths.map((p) => {
+    const f = files[p]
+    const fresh = now - f.changed_t < 120 ? ' fresh' : ''
+    return `<div class="${p === sel ? 'sel' : ''}${fresh}" data-p="${esc(p)}">${esc(p.replace(/^shared\//, ''))}<br><span class="sz">${f.size} B · changed ${rel(f.changed_t)}</span></div>`
+  }).join('') || '<span class="dim">No files.</span>'}</div><div class="view dim">${sel ? 'Loading…' : ''}</div>`
+  body.querySelectorAll('.list div[data-p]').forEach((d) => { d.onclick = () => { st.sel[a] = d.dataset.p; renderAgent(a, true) } })
+  if (sel) {
+    const f = files[sel]
+    fetch(`/api/session/${st.k}/blob/${f.owner || a}/${f.sha256}`).then((r) => r.ok ? r.text() : `(${r.status})`).then((text) => {
+      const v = body.querySelector('.view')
+      if (!v || body.dataset.key !== key) return
+      v.classList.remove('dim')
+      if (sel.endsWith('.jsonl')) { v.classList.add('ep'); v.innerHTML = readableJsonl(text) }
+      else if (/\.(md|markdown)$/i.test(sel) && st.mdView !== 'raw' && renderMarkdown(text) != null) {
+        v.classList.add('md')
+        v.innerHTML = `<button class="viewmode" title="Show the file as plain text">raw</button>` + renderMarkdown(text)
+        v.querySelector('.viewmode').onclick = () => { st.mdView = 'raw'; renderAgent(a, true) }
+      } else {
+        v.textContent = text
+        if (/\.(md|markdown)$/i.test(sel) && renderMarkdown(text) != null) {
+          const b = document.createElement('button')
+          b.className = 'viewmode'; b.textContent = 'formatted'; b.title = 'Show the markdown formatted'
+          b.onclick = () => { st.mdView = 'formatted'; renderAgent(a, true) }
+          v.prepend(b)
+        }
+      }
+    })
+  }
+}
+
+// Markdown written by the agents is untrusted: render with marked, then sanitize with DOMPurify.
+// Returns null when the libraries didn't load (offline), so the file is shown as plain text.
+function renderMarkdown(text) {
+  if (!window.marked || !window.DOMPurify) return null
+  const html = window.DOMPurify.sanitize(window.marked.parse(text, { gfm: true, breaks: false }))
+  const div = document.createElement('div')
+  div.innerHTML = html
+  div.querySelectorAll('a').forEach((x) => { x.target = '_blank'; x.rel = 'noopener noreferrer' })
+  return div.innerHTML
+}
+
+function rank(p) {
+  const order = ['SOUL.md', 'SEMANTIC_MEMORY.md', 'EPISODIC_MEMORY.md', 'EPISODIC_MEMORY.jsonl', 'shared/SHARED_MEMORY.md']
+  const i = order.indexOf(p)
+  return i < 0 ? 10 : i
+}
+
+// One card per entry, newest at the bottom like a diary. Known fields (timestamp, summary,
+// detail) get their own lines; any other fields are listed underneath.
+function readableJsonl(text) {
+  const lines = text.split('\n').filter((l) => l.trim())
+  if (!lines.length) return '<span class="dim">No entries yet.</span>'
+  const origin0 = origin()
+  return lines.map((l) => {
+    let e
+    try { e = JSON.parse(l) } catch { return `<div class="ep-entry bad">${esc(l)}</div>` }
+    if (typeof e !== 'object' || e === null) return `<div class="ep-entry bad">${esc(l)}</div>`
+    const ts = e.timestamp || e.time || ''
+    const t = Date.parse(ts) / 1000
+    const when = Number.isFinite(t)
+      ? `${hhmm(t)} UTC${origin0 && t >= origin0 ? ` · ${fmtClock(t - origin0)} into the session` : ''}`
+      : esc(ts)
+    const sum = e.summary || e.title || ''
+    const det = e.detail || e.details || e.text || ''
+    const rest = Object.entries(e).filter(([k]) => !['timestamp', 'time', 'summary', 'title', 'detail', 'details', 'text'].includes(k))
+    const extra = rest.length ? `<div class="extra">${rest.map(([k, v]) => `${esc(k)}: ${esc(typeof v === 'string' ? v : JSON.stringify(v))}`).join(' · ')}</div>` : ''
+    return `<div class="ep-entry"><div class="when">${when}</div>${sum ? `<div class="sum">${esc(sum)}</div>` : ''}${det ? `<div class="det">${esc(det)}</div>` : ''}${extra}</div>`
+  }).join('')
+}
+
+$('play').onclick = async () => { await post(st.info && st.info.paused ? '/replay/play' : '/replay/pause'); tick() }
+$('speed').onchange = () => post('/replay/speed?value=' + $('speed').value)
+$('skip-idle').onchange = () => post('/replay/skip-idle?enabled=' + $('skip-idle').checked)
+$('slider').oninput = () => { st.dragging = true }
+$('slider').onchange = async () => {
+  st.dragging = false
+  if (!st.tb) return
+  const tickNo = Math.round(st.tb.first_tick + ($('slider').value / 1000) * (st.tb.last_tick - st.tb.first_tick))
+  await post('/replay/seek?tick=' + tickNo)
+  st.lastMemFetch = 0
+  tick()
+}
+// ---------------------------------------------------------------- behavior tags
+st.beh = { behaviors: [] }
+st.mark = { start: null, end: null }
+
+const curTick = () => (st.info ? st.info.current_tick : null)
+const tickClock = (t) => (st.tb ? fmtClock((t - st.tb.first_tick) / st.tb.rate) : '--:--')
+const seekTick = async (t) => { await post('/replay/seek?tick=' + Math.round(t)); st.lastMemFetch = 0; tick() }
+
+async function loadBehaviors() {
+  if (st.live || st.k == null) { st.beh = { behaviors: [] }; renderTrack(); return }
+  st.beh = await api(`/api/session/${st.k}/behaviors`).catch(() => ({ behaviors: [] }))
+  renderTrack()
+}
+
+const sourceOf = (b) => (b.attrs && b.attrs.source) || 'user'
+const laneOf = (b) => ({ 'auto-model': 'model', 'auto-rule': 'rule' }[sourceOf(b)] || 'user')
+const sourceName = { user: 'you', 'auto-model': 'model', 'auto-rule': 'rule' }
+const shown = (b) => {
+  const s = sourceOf(b)
+  return s === 'auto-model' ? $('show-model').checked : s === 'auto-rule' ? $('show-rule').checked : true
+}
+
+function occurrences() {
+  const out = []
+  for (const b of st.beh.behaviors || []) if (shown(b)) for (const o of b.occurrences || []) out.push({ b, o })
+  return out.sort((x, y) => x.o.start_tick - y.o.start_tick)
+}
+
+function renderTrack() {
+  const track = $('btrack')
+  const occ = occurrences()
+  $('tag-list').textContent = `Tags (${occ.length})`
+  if (!st.tb) { track.innerHTML = ''; return }
+  const span = st.tb.last_tick - st.tb.first_tick || 1
+  const pct = (t) => Math.max(0, Math.min(100, ((t - st.tb.first_tick) / span) * 100))
+  let html = occ.map(({ b, o }, i) => {
+    const who = (o.participants || []).map((p) => p.label).join(', ')
+    const note = (o.observations || []).map((x) => x.text).join(' / ')
+    const title = `${b.label} (${tickClock(o.start_tick)}–${tickClock(o.end_tick)}) · tagged by ${sourceName[sourceOf(b)] || sourceOf(b)}` +
+      (b.tags?.length ? `\ntags: ${b.tags.join(', ')}` : '') + (who ? `\n${who}` : '') + (note ? `\n${note}` : '')
+    return `<div class="b lane-${laneOf(b)}" data-i="${i}" style="left:${pct(o.start_tick)}%;width:${Math.max(0.3, pct(o.end_tick) - pct(o.start_tick))}%;background:${esc(b.color || '#f0c419')}" title="${esc(title)}"></div>`
+  }).join('')
+  const { start, end } = st.mark
+  if (start != null) {
+    const a = Math.min(start, end ?? curTick() ?? start), z = Math.max(start, end ?? curTick() ?? start)
+    html += `<div class="pending" style="left:${pct(a)}%;width:${Math.max(0.3, pct(z) - pct(a))}%"></div>`
+  }
+  if (!occ.length && start == null) html += '<span class="empty">behaviors: none tagged yet — use ⟦ start, end ⟧, Tag…</span>'
+  track.innerHTML = html
+  track.querySelectorAll('.b').forEach((el) => { el.onclick = () => seekTick(occ[Number(el.dataset.i)].o.start_tick) })
+}
+
+function openTagForm() {
+  const now = curTick()
+  if (st.mark.start == null) { alert('Mark a start first (⟦ start), then move to the end and press Tag… or end ⟧.'); return }
+  if (st.mark.end == null) st.mark.end = now
+  const a = Math.min(st.mark.start, st.mark.end), z = Math.max(st.mark.start, st.mark.end)
+  $('tag-range').textContent = `${tickClock(a)}–${tickClock(z)}`
+  $('tag-labels').innerHTML = (st.beh.behaviors || []).map((b) => `<option value="${esc(b.label)}">`).join('')
+  $('tag-err').textContent = ''
+  $('taglist').hidden = true
+  $('tagform').hidden = false
+  renderTrack()
+  $('tag-label').focus()
+}
+
+async function saveTag() {
+  const a = Math.min(st.mark.start, st.mark.end), z = Math.max(st.mark.start, st.mark.end)
+  const body = {
+    label: $('tag-label').value, tags: $('tag-tags').value, note: $('tag-note').value,
+    participants: ['eko', 'nova'].filter((x) => $('tag-' + x).checked), start_tick: a, end_tick: z,
+  }
+  const r = await fetch(`/api/session/${st.k}/behaviors`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+  if (!r.ok) { $('tag-err').textContent = await r.text(); return }
+  st.beh = await r.json()
+  st.mark = { start: null, end: null }
+  $('tagform').hidden = true
+  $('tag-label').value = ''; $('tag-tags').value = ''; $('tag-note').value = ''
+  renderTrack()
+}
+
+function openTagList() {
+  const occ = occurrences()
+  const el = $('taglist')
+  el.innerHTML = '<h3>Tags in this session <span class="dim">(click a time to jump)</span></h3>' + (occ.map(({ b, o }, i) => {
+    const who = (o.participants || []).map((p) => p.label).join(', ')
+    const note = (o.observations || []).map((x) => x.text).join(' / ')
+    return `<div class="t"><div class="sw" style="background:${esc(b.color || '#f0c419')}"></div>
+      <a href="#" data-i="${i}" class="jump">${tickClock(o.start_tick)}–${tickClock(o.end_tick)}</a>
+      <div><b>${esc(b.label)}</b><span class="src ${sourceOf(b)}">${esc(sourceName[sourceOf(b)] || sourceOf(b))}</span>${who ? ` <span class="dim">· ${esc(who)}</span>` : ''}<div class="tags">${esc((b.tags || []).join(', '))}</div>${note ? `<div>${esc(note)}</div>` : ''}</div>
+      <span>${sourceOf(b) === 'user' ? '' : `<button data-i="${i}" class="keep" title="Copy into your own tags">keep</button> `}<button data-i="${i}" class="del" title="Delete this occurrence">✕</button></span></div>`
+  }).join('') || '<div class="dim">No tags yet.</div>') +
+    `<div class="row"><span class="dim small">Saved to recording.clawmeta.json next to the recording (clawblox's replay viewer reads it too).</span><button id="tag-list-close">Close</button></div>`
+  el.querySelectorAll('.jump').forEach((x) => { x.onclick = (ev) => { ev.preventDefault(); seekTick(occ[Number(x.dataset.i)].o.start_tick) } })
+  el.querySelectorAll('.del').forEach((x) => {
+    x.onclick = async () => {
+      const { b, o } = occ[Number(x.dataset.i)]
+      if (!confirm(`Delete "${b.label}" ${tickClock(o.start_tick)}–${tickClock(o.end_tick)}?`)) return
+      const r = await fetch(`/api/session/${st.k}/behaviors/delete`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ behavior_id: b.id, occurrence_id: o.id }) })
+      if (r.ok) { st.beh = await r.json(); renderTrack(); openTagList() }
+    }
+  })
+  el.querySelectorAll('.keep').forEach((x) => {
+    x.onclick = async () => {
+      const { b, o } = occ[Number(x.dataset.i)]
+      const r = await fetch(`/api/session/${st.k}/behaviors/keep`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ behavior_id: b.id, occurrence_id: o.id }) })
+      if (r.ok) { st.beh = await r.json(); renderTrack(); openTagList() } else alert(await r.text())
+    }
+  })
+  $('tag-list-close').onclick = () => { el.hidden = true }
+  $('tagform').hidden = true
+  el.hidden = false
+}
+
+for (const id of ['show-model', 'show-rule']) {
+  $(id).onchange = () => { renderTrack(); if (!$('taglist').hidden) openTagList() }
+}
+// Automatic tags arrive a few minutes after a session ends; pick them up without a reload.
+setInterval(() => { if (!st.live && st.k != null) loadBehaviors() }, 30000)
+
+$('mark-start').onclick = () => { st.mark = { start: curTick(), end: null }; renderTrack() }
+$('mark-end').onclick = () => { if (st.mark.start == null) st.mark.start = curTick(); st.mark.end = curTick(); openTagForm() }
+$('tag-open').onclick = openTagForm
+$('tag-list').onclick = () => ($('taglist').hidden ? openTagList() : ($('taglist').hidden = true))
+$('tag-save').onclick = saveTag
+$('tag-cancel').onclick = () => { $('tagform').hidden = true; st.mark = { start: null, end: null }; renderTrack() }
+
+$('follow').onclick = () => { st.follow = !st.follow; $('follow').textContent = st.follow ? 'follow ✓' : 'follow' }
+st.followLive = false
+st.chatCache = {}
+
+// Follow live: always show the newest session. When it ends, say so and wait for the next one.
+async function followTarget() {
+  const newest = st.sessions[st.sessions.length - 1]
+  if (!newest) { $('world-empty').textContent = 'No session has started yet.'; return }
+  if (newest.live) {
+    if (st.k !== newest.session || !st.live || st.waiting) await openSession(newest.session)
+    return
+  }
+  if (newest.state === 'starting') {
+    // The next session exists but its world isn't up yet: keep the previous view and say so.
+    $('world').querySelector('iframe')?.remove()
+    $('world-empty').style.display = 'flex'
+    $('world-empty').textContent = `Session ${newest.session} is starting…`
+    st.waiting = true
+    return
+  }
+  if (st.k !== newest.session) await openSession(newest.session)
+  if (!st.waiting) {
+    st.waiting = true
+    $('world').querySelector('iframe')?.remove()
+    const [n, of] = (newest.title.match(/(\d+)\/(\d+)/) || []).slice(1).map(Number)
+    $('world-empty').style.display = 'flex'
+    $('world-empty').textContent = n && of && n < of
+      ? `Session ${n} has ended (${esc(newest.state)}). Waiting for session ${n + 1} to start…`
+      : `Session ${newest.session} has ended (${esc(newest.state)}). That was the last session; pick a session above to replay it.`
+    $('mode').textContent = 'ENDED'
+    $('mode').className = 'pill done'
+  }
+}
+
+$('session').onchange = async () => {
+  const v = $('session').value
+  st.followLive = v === 'live'
+  if (st.followLive) { await loadSessions(); await followTarget() } else await openSession(Number(v))
+}
+
+async function main() {
+  setupTabs()
+  await loadSessions()
+  const v = $('session').value
+  st.followLive = v === 'live'
+  if (st.followLive) await followTarget()
+  else if (v) await openSession(Number(v))
+  setInterval(tick, 1000)
+  // Pick up session changes without a reload.
+  setInterval(async () => {
+    await loadSessions().catch(() => {})
+    if (st.followLive) return followTarget()
+    // Watching a specific live session that has ended: switch it to its replay.
+    const cur = st.sessions.find((s) => s.session === st.k)
+    if (st.live && cur && !cur.live) openSession(st.k)
+  }, 5000)
+}
+main()
+</script></body></html>

@@ -1,0 +1,14 @@
+.env
+.venv/
+.venv-litellm/
+/runs/
+__pycache__/
+*.pyc
+node_modules/
+.clawblox/
+*.clawrec*
+session.jsonl
+data/two-agents/derived/transcript_*.md
+**/agents/*/runtime/
+**/agents/*/sandbox-home/
+**/agents/*/home/

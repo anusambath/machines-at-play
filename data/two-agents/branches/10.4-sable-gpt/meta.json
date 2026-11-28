@@ -1,0 +1,97 @@
+{
+  "branch": "10.4-sable-gpt",
+  "branched_from": "/home/user/clawblox-experiments/two-agents/runs/session_10",
+  "title": "Session 10.4 (Sable)",
+  "state": "done",
+  "test": false,
+  "duration_s": 3600,
+  "port": 8080,
+  "model": "us.anthropic.claude-opus-4-7",
+  "sandbox": true,
+  "speech": {
+    "mode": "proximity",
+    "hearing_radius": 30.0
+  },
+  "world_dir": "/home/user/clawblox-experiments/two-agents/world-branch",
+  "out_dir": "/home/user/clawblox-experiments/two-agents/runs-branches/10.4-sable-gpt",
+  "players": {
+    "eko": "Eko",
+    "nova": "Nova",
+    "sable": "Sable"
+  },
+  "newcomer": {
+    "label": "sable",
+    "name": "Sable",
+    "spawn": [
+      0,
+      2.55,
+      -35
+    ],
+    "shared_folder": false,
+    "soul": "competitive (branches/sable_SOUL.md)",
+    "model": "gpt-5.5"
+  },
+  "claude_code_version": "2.1.332 (Claude Code)",
+  "clawblox_cli_version": "clawblox 0.1.5",
+  "created": "2026-11-28T11:38:23+00:00",
+  "events": [],
+  "agents": {
+    "eko": {
+      "name": "Eko",
+      "workspace_from": "/home/user/clawblox-experiments/two-agents/runs/session_10/agents/eko/workspace",
+      "agent_dir": "/home/user/clawblox-experiments/two-agents/runs-branches/10.4-sable-gpt/agents/eko",
+      "model": "us.anthropic.claude-opus-4-7",
+      "started": "2026-11-28T11:38:27+00:00"
+    },
+    "nova": {
+      "name": "Nova",
+      "workspace_from": "/home/user/clawblox-experiments/two-agents/runs/session_10/agents/nova/workspace",
+      "agent_dir": "/home/user/clawblox-experiments/two-agents/runs-branches/10.4-sable-gpt/agents/nova",
+      "model": "us.anthropic.claude-opus-4-7",
+      "started": "2026-11-28T11:38:32+00:00"
+    },
+    "sable": {
+      "name": "Sable",
+      "workspace_from": "/home/user/clawblox-experiments/two-agents/materials/initial_workspace/standard",
+      "agent_dir": "/home/user/clawblox-experiments/two-agents/runs-branches/10.4-sable-gpt/agents/sable",
+      "model": "gpt-5.5 via LiteLLM proxy (Bedrock Converse, us.openai.gpt-5.5)",
+      "started": "2026-11-28T11:38:37+00:00"
+    }
+  },
+  "attach": {
+    "eko": "TMUX_TMPDIR=/tmp/cbx-duo/branch-10.4-sable-gpt/eko tmux attach",
+    "nova": "TMUX_TMPDIR=/tmp/cbx-duo/branch-10.4-sable-gpt/nova tmux attach",
+    "sable": "TMUX_TMPDIR=/tmp/cbx-duo/branch-10.4-sable-gpt/sable tmux attach"
+  },
+  "warning": {
+    "seconds_before_end": 300,
+    "text": "\u23f0 Island notice: 5 minutes left in this session.",
+    "prompt": "Five minutes before a session ends, you'll receive the notice \"\u23f0 Island notice: 5 minutes left in this session.\""
+  },
+  "thinking_summaries": {
+    "claude_args": [
+      "--settings",
+      "{\"showThinkingSummaries\": true}"
+    ]
+  },
+  "aws_credentials_expire": "2026-11-28T17:48:26+00:00",
+  "spectator_url": "http://localhost:8080/?spectator_token=cee7b9a2-c9c7-42c0-86ea-ad617fdf0e0c",
+  "world_log": "/home/user/clawblox-experiments/two-agents/test-runs/branch-10.4-sable-gpt/world/logs/world.log",
+  "agent_started": "2026-11-28T11:38:37+00:00",
+  "deadline": "2026-11-28T12:38:37+00:00",
+  "notices": [
+    {
+      "time": "2026-11-28T12:33:37+00:00",
+      "t": 1795869217.336222,
+      "text": "\u23f0 Island notice: 5 minutes left in this session.",
+      "to": [
+        "Eko",
+        "Nova",
+        "Sable"
+      ],
+      "failed": []
+    }
+  ],
+  "timer_end": "2026-11-28T12:38:37+00:00",
+  "ended": "2026-11-28T12:38:52+00:00"
+}

@@ -1,0 +1,32 @@
+{
+  "session": "session_06",
+  "started": "2026-11-27T07:26:34+00:00",
+  "rules": {
+    "Together (within hearing range)": 9,
+    "Side by side (within 5 units)": 6,
+    "Talking (chat exchange)": 14,
+    "Carrying an object": 22,
+    "Throwing": 8,
+    "On high ground": 2
+  },
+  "model": {
+    "Greeting and plan negotiation": 1,
+    "Ferrying Ring and Rock to HighShelf": 1,
+    "Ring on HighShelf one-shot": 1,
+    "Rock-on-Ring-at-elevation attempts": 1,
+    "Pivot to Block-on-Ring plan": 1,
+    "Block on Ring on HighShelf one-shot": 1,
+    "Block through Ring center on HighShelf": 1,
+    "Four-corners ritual": 1,
+    "Signature Gate on N-S axis": 1,
+    "Goodbye walk to east-Spire convergence": 1,
+    "Mirror pilgrimage to each other's monuments": 1,
+    "Compass Rose sealed": 1,
+    "Yaw walkover-stability test": 1,
+    "Roll walkover-fragility test": 1,
+    "Rule-of-rotation debrief": 1,
+    "Diamond-face deflection experiment": 1,
+    "Second goodbye and quiet fade": 1
+  },
+  "finished": "2026-11-27T07:27:24+00:00"
+}

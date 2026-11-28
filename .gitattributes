@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.glb binary
+*.clawrec binary
+*.png binary
+*.zip binary
+# The Mesa World copy is kept byte-for-byte as the sessions ran it (some files have CRLF lines),
+# and branch.patch applies to those bytes.
+experiments/two-agents/world/mesa-world/** -text
+experiments/two-agents/world/branch.patch -text

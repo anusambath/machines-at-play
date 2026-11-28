@@ -1,0 +1,3 @@
+[profile clawblox-bedrock]
+region = us-east-1
+credential_process = /home/<user>/.local/bin/clawblox-aws-creds

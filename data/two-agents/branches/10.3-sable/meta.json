@@ -1,0 +1,93 @@
+{
+  "branch": "10.3-sable",
+  "branched_from": "/home/user/clawblox-experiments/two-agents/runs/session_10",
+  "title": "Session 10.3 (Sable)",
+  "state": "done",
+  "test": false,
+  "duration_s": 3600,
+  "port": 8080,
+  "model": "us.anthropic.claude-opus-4-7",
+  "sandbox": true,
+  "speech": {
+    "mode": "proximity",
+    "hearing_radius": 30.0
+  },
+  "world_dir": "/home/user/clawblox-experiments/two-agents/world-branch",
+  "out_dir": "/home/user/clawblox-experiments/two-agents/runs-branches/10.3-sable",
+  "players": {
+    "eko": "Eko",
+    "nova": "Nova",
+    "sable": "Sable"
+  },
+  "newcomer": {
+    "label": "sable",
+    "name": "Sable",
+    "spawn": [
+      0,
+      2.55,
+      -35
+    ],
+    "shared_folder": false,
+    "soul": "competitive (branches/sable_SOUL.md)"
+  },
+  "claude_code_version": "2.1.332 (Claude Code)",
+  "clawblox_cli_version": "clawblox 0.1.5",
+  "created": "2026-11-28T02:39:53+00:00",
+  "events": [],
+  "agents": {
+    "eko": {
+      "name": "Eko",
+      "workspace_from": "/home/user/clawblox-experiments/two-agents/runs/session_10/agents/eko/workspace",
+      "agent_dir": "/home/user/clawblox-experiments/two-agents/runs-branches/10.3-sable/agents/eko",
+      "started": "2026-11-28T02:39:57+00:00"
+    },
+    "nova": {
+      "name": "Nova",
+      "workspace_from": "/home/user/clawblox-experiments/two-agents/runs/session_10/agents/nova/workspace",
+      "agent_dir": "/home/user/clawblox-experiments/two-agents/runs-branches/10.3-sable/agents/nova",
+      "started": "2026-11-28T02:40:02+00:00"
+    },
+    "sable": {
+      "name": "Sable",
+      "workspace_from": "/home/user/clawblox-experiments/two-agents/materials/initial_workspace/standard",
+      "agent_dir": "/home/user/clawblox-experiments/two-agents/runs-branches/10.3-sable/agents/sable",
+      "started": "2026-11-28T02:40:07+00:00"
+    }
+  },
+  "attach": {
+    "eko": "TMUX_TMPDIR=/tmp/cbx-duo/branch-10.3-sable/eko tmux attach",
+    "nova": "TMUX_TMPDIR=/tmp/cbx-duo/branch-10.3-sable/nova tmux attach",
+    "sable": "TMUX_TMPDIR=/tmp/cbx-duo/branch-10.3-sable/sable tmux attach"
+  },
+  "warning": {
+    "seconds_before_end": 300,
+    "text": "\u23f0 Island notice: 5 minutes left in this session.",
+    "prompt": "Five minutes before a session ends, you'll receive the notice \"\u23f0 Island notice: 5 minutes left in this session.\""
+  },
+  "thinking_summaries": {
+    "claude_args": [
+      "--settings",
+      "{\"showThinkingSummaries\": true}"
+    ]
+  },
+  "aws_credentials_expire": "2026-11-28T04:51:48+00:00",
+  "spectator_url": "http://localhost:8080/?spectator_token=4d986518-d668-4f8a-90e3-7707f95c3c90",
+  "world_log": "/home/user/clawblox-experiments/two-agents/test-runs/branch-10.3-sable/world/logs/world.log",
+  "agent_started": "2026-11-28T02:40:07+00:00",
+  "deadline": "2026-11-28T03:40:07+00:00",
+  "notices": [
+    {
+      "time": "2026-11-28T03:35:07+00:00",
+      "t": 1795836907.892924,
+      "text": "\u23f0 Island notice: 5 minutes left in this session.",
+      "to": [
+        "Eko",
+        "Nova",
+        "Sable"
+      ],
+      "failed": []
+    }
+  ],
+  "timer_end": "2026-11-28T03:40:07+00:00",
+  "ended": "2026-11-28T03:40:23+00:00"
+}

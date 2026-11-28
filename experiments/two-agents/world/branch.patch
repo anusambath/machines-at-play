@@ -1,0 +1,34 @@
+--- a/main.lua
++++ b/main.lua
+@@ -25,6 +25,8 @@
+ local PLAYER_SPAWN_BY_NAME = {
+     Eko = Vector3.new(-3, 5, 0),
+     Nova = Vector3.new(3, 5, 0),
++    Orin = Vector3.new(0, 5, -35),
++    Sable = Vector3.new(0, 5, -35),
+ }
+ local function spawnPositionFor(player)
+     return PLAYER_SPAWN_BY_NAME[player.Name] or PLAYER_SPAWN_POSITION
+--- a/world.toml
++++ b/world.toml
+@@ -1,7 +1,7 @@
+ name = "Mesa World"
+ description = "A simple mesa world with a player and ground."
+-# Two-agent experiment: Eko and Nova share this world.
+-max_players = 2
++# Branch sessions: Eko, Nova and one newcomer (Orin or Sable) share this world.
++max_players = 3
+ afk_timeout = 0
+ [scripts]
+ main = "main.lua"
+--- a/renderer/src/index.js
++++ b/renderer/src/index.js
+@@ -267,7 +267,7 @@
+ }
+ 
+ // Two-agent experiment: Eko is red, Nova is blue.
+-const PLAYER_COLORS = { eko: 0xe53935, nova: 0x1e5ee8 }
++const PLAYER_COLORS = { eko: 0xe53935, nova: 0x1e5ee8, orin: 0x2e9e4f, sable: 0x8e44ad }
+ const PLAYER_TINT_STRENGTH = 0.75
+ 
+ function createPlayerLabel(name, colorHex) {

@@ -1,0 +1,2532 @@
+{
+  "schema_version": 1,
+  "recording": {
+    "file": "recording.clawrec",
+    "tick_rate": 0,
+    "total_ticks": 0,
+    "duration_ms": 0
+  },
+  "behaviors": [
+    {
+      "id": "auto-rule-together",
+      "label": "Together (within hearing range)",
+      "description": "Both agents within 30 units of each other.",
+      "color": "#5c6bc0",
+      "tags": [
+        "auto",
+        "proximity"
+      ],
+      "occurrences": [
+        {
+          "id": "auto-rule-together-1",
+          "start_tick": 1740,
+          "end_tick": 51840,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 1740,
+              "text": "13.6 min within 30 units"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-together-2",
+          "start_tick": 59100,
+          "end_tick": 78960,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 59100,
+              "text": "5.4 min within 30 units"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-together-3",
+          "start_tick": 81300,
+          "end_tick": 83340,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 81300,
+              "text": "0.6 min within 30 units"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-together-4",
+          "start_tick": 98220,
+          "end_tick": 100800,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 98220,
+              "text": "0.7 min within 30 units"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-together-5",
+          "start_tick": 111780,
+          "end_tick": 120000,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 111780,
+              "text": "2.2 min within 30 units"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-together-6",
+          "start_tick": 125580,
+          "end_tick": 128400,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 125580,
+              "text": "0.8 min within 30 units"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-together-7",
+          "start_tick": 137940,
+          "end_tick": 168720,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 137940,
+              "text": "8.3 min within 30 units"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-together-8",
+          "start_tick": 170220,
+          "end_tick": 184260,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 170220,
+              "text": "3.8 min within 30 units"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-together-9",
+          "start_tick": 185880,
+          "end_tick": 190440,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 185880,
+              "text": "1.2 min within 30 units"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-together-10",
+          "start_tick": 194940,
+          "end_tick": 197760,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 194940,
+              "text": "0.8 min within 30 units"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-together-11",
+          "start_tick": 199680,
+          "end_tick": 203340,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 199680,
+              "text": "1.0 min within 30 units"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-together-12",
+          "start_tick": 208260,
+          "end_tick": 224040,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 208260,
+              "text": "4.3 min within 30 units"
+            }
+          ],
+          "attrs": {}
+        }
+      ],
+      "attrs": {
+        "source": "auto-rule"
+      }
+    },
+    {
+      "id": "auto-rule-side-by-side",
+      "label": "Side by side (within 5 units)",
+      "description": "Both agents within 5 units of each other.",
+      "color": "#7986cb",
+      "tags": [
+        "auto",
+        "proximity"
+      ],
+      "occurrences": [
+        {
+          "id": "auto-rule-side-by-side-1",
+          "start_tick": 12600,
+          "end_tick": 14400,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 12600,
+              "text": "0.5 min within 5 units"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-side-by-side-2",
+          "start_tick": 39360,
+          "end_tick": 44820,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 39360,
+              "text": "1.5 min within 5 units"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-side-by-side-3",
+          "start_tick": 63900,
+          "end_tick": 66120,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 63900,
+              "text": "0.6 min within 5 units"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-side-by-side-4",
+          "start_tick": 67680,
+          "end_tick": 69600,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 67680,
+              "text": "0.5 min within 5 units"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-side-by-side-5",
+          "start_tick": 111900,
+          "end_tick": 117120,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 111900,
+              "text": "1.4 min within 5 units"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-side-by-side-6",
+          "start_tick": 150300,
+          "end_tick": 154020,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 150300,
+              "text": "1.0 min within 5 units"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-side-by-side-7",
+          "start_tick": 175740,
+          "end_tick": 180660,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 175740,
+              "text": "1.3 min within 5 units"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-side-by-side-8",
+          "start_tick": 182100,
+          "end_tick": 184140,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 182100,
+              "text": "0.6 min within 5 units"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-side-by-side-9",
+          "start_tick": 185940,
+          "end_tick": 190320,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 185940,
+              "text": "1.2 min within 5 units"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-side-by-side-10",
+          "start_tick": 195060,
+          "end_tick": 197640,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 195060,
+              "text": "0.7 min within 5 units"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-side-by-side-11",
+          "start_tick": 209580,
+          "end_tick": 224040,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 209580,
+              "text": "3.9 min within 5 units"
+            }
+          ],
+          "attrs": {}
+        }
+      ],
+      "attrs": {
+        "source": "auto-rule"
+      }
+    },
+    {
+      "id": "auto-rule-talking",
+      "label": "Talking (chat exchange)",
+      "description": "Chat messages less than 60 s apart.",
+      "color": "#26a69a",
+      "tags": [
+        "auto",
+        "chat"
+      ],
+      "occurrences": [
+        {
+          "id": "auto-rule-talking-1",
+          "start_tick": 5793,
+          "end_tick": 25981,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 5793,
+              "text": "17 messages, 17 heard"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-talking-2",
+          "start_tick": 35350,
+          "end_tick": 37657,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 35350,
+              "text": "3 messages, 3 heard"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-talking-3",
+          "start_tick": 42350,
+          "end_tick": 53639,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 42350,
+              "text": "9 messages, 7 heard"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-talking-4",
+          "start_tick": 62185,
+          "end_tick": 76588,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 62185,
+              "text": "10 messages, 10 heard"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-talking-5",
+          "start_tick": 89651,
+          "end_tick": 92181,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 89651,
+              "text": "2 messages, 0 heard"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-talking-6",
+          "start_tick": 100444,
+          "end_tick": 107094,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 100444,
+              "text": "4 messages, 1 heard"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-talking-7",
+          "start_tick": 112778,
+          "end_tick": 120544,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 112778,
+              "text": "8 messages, 7 heard"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-talking-8",
+          "start_tick": 126182,
+          "end_tick": 132650,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 126182,
+              "text": "6 messages, 3 heard"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-talking-9",
+          "start_tick": 142412,
+          "end_tick": 165097,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 142412,
+              "text": "15 messages, 15 heard"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-talking-10",
+          "start_tick": 176016,
+          "end_tick": 191226,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 176016,
+              "text": "13 messages, 11 heard"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-talking-11",
+          "start_tick": 196631,
+          "end_tick": 197301,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 196631,
+              "text": "3 messages, 3 heard"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-talking-12",
+          "start_tick": 211940,
+          "end_tick": 219938,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 211940,
+              "text": "8 messages, 8 heard"
+            }
+          ],
+          "attrs": {}
+        }
+      ],
+      "attrs": {
+        "source": "auto-rule"
+      }
+    },
+    {
+      "id": "auto-rule-carrying",
+      "label": "Carrying an object",
+      "description": "From Pickup to the next Place or Throw.",
+      "color": "#8d6e63",
+      "tags": [
+        "auto",
+        "objects"
+      ],
+      "occurrences": [
+        {
+          "id": "auto-rule-carrying-1",
+          "start_tick": 9637,
+          "end_tick": 17169,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 9637,
+              "text": "Nova: 1 pickup"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-21",
+          "start_tick": 13546,
+          "end_tick": 15571,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 13546,
+              "text": "Eko: 1 pickup"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-22",
+          "start_tick": 19895,
+          "end_tick": 20142,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 19895,
+              "text": "Eko: 1 pickup"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-2",
+          "start_tick": 19954,
+          "end_tick": 22370,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 19954,
+              "text": "Nova: 1 pickup"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-3",
+          "start_tick": 23875,
+          "end_tick": 29146,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 23875,
+              "text": "Nova: 1 pickup"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-4",
+          "start_tick": 30974,
+          "end_tick": 33736,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 30974,
+              "text": "Nova: 2 pickups"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-5",
+          "start_tick": 37850,
+          "end_tick": 39289,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 37850,
+              "text": "Nova: 1 pickup"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-23",
+          "start_tick": 40204,
+          "end_tick": 49559,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 40204,
+              "text": "Eko: 1 pickup"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-6",
+          "start_tick": 42440,
+          "end_tick": 45822,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 42440,
+              "text": "Nova: 1 pickup"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-7",
+          "start_tick": 52689,
+          "end_tick": 63911,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 52689,
+              "text": "Nova: 1 pickup"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-24",
+          "start_tick": 55170,
+          "end_tick": 65794,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 55170,
+              "text": "Eko: 1 pickup"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-25",
+          "start_tick": 69297,
+          "end_tick": 70767,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 69297,
+              "text": "Eko: 1 pickup"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-8",
+          "start_tick": 69901,
+          "end_tick": 71154,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 69901,
+              "text": "Nova: 1 pickup"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-9",
+          "start_tick": 82593,
+          "end_tick": 87797,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 82593,
+              "text": "Nova: 1 pickup"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-26",
+          "start_tick": 88966,
+          "end_tick": 91383,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 88966,
+              "text": "Eko: 1 pickup"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-10",
+          "start_tick": 92013,
+          "end_tick": 101841,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 92013,
+              "text": "Nova: 1 pickup"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-27",
+          "start_tick": 97548,
+          "end_tick": 106423,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 97548,
+              "text": "Eko: 1 pickup"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-11",
+          "start_tick": 107013,
+          "end_tick": 109242,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 107013,
+              "text": "Nova: 1 pickup"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-28",
+          "start_tick": 111455,
+          "end_tick": 116513,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 111455,
+              "text": "Eko: 1 pickup"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-12",
+          "start_tick": 120719,
+          "end_tick": 125051,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 120719,
+              "text": "Nova: 2 pickups"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-13",
+          "start_tick": 126757,
+          "end_tick": 131551,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 126757,
+              "text": "Nova: 4 pickups"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-14",
+          "start_tick": 135851,
+          "end_tick": 140808,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 135851,
+              "text": "Nova: 1 pickup"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-29",
+          "start_tick": 139665,
+          "end_tick": 141496,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 139665,
+              "text": "Eko: 1 pickup"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-15",
+          "start_tick": 142414,
+          "end_tick": 143086,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 142414,
+              "text": "Nova: 1 pickup"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-16",
+          "start_tick": 147586,
+          "end_tick": 149501,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 147586,
+              "text": "Nova: 1 pickup"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-30",
+          "start_tick": 150007,
+          "end_tick": 152095,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 150007,
+              "text": "Eko: 1 pickup"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-17",
+          "start_tick": 154357,
+          "end_tick": 156956,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 154357,
+              "text": "Nova: 2 pickups"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-18",
+          "start_tick": 158909,
+          "end_tick": 187072,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 158909,
+              "text": "Nova: 1 pickup"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-31",
+          "start_tick": 169944,
+          "end_tick": 178464,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 169944,
+              "text": "Eko: 1 pickup"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-19",
+          "start_tick": 191478,
+          "end_tick": 196075,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 191478,
+              "text": "Nova: 1 pickup"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-20",
+          "start_tick": 198780,
+          "end_tick": 200719,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 198780,
+              "text": "Nova: 1 pickup"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-carrying-32",
+          "start_tick": 204824,
+          "end_tick": 212588,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 204824,
+              "text": "Eko: 1 pickup"
+            }
+          ],
+          "attrs": {}
+        }
+      ],
+      "attrs": {
+        "source": "auto-rule"
+      }
+    },
+    {
+      "id": "auto-rule-throwing",
+      "label": "Throwing",
+      "description": "Throw actions less than 30 s apart.",
+      "color": "#ff7043",
+      "tags": [
+        "auto",
+        "objects"
+      ],
+      "occurrences": [
+        {
+          "id": "auto-rule-throwing-1",
+          "start_tick": 17169,
+          "end_tick": 17353,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 17169,
+              "text": "Nova: 1 throw, speed 4.5–4.5"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-throwing-2",
+          "start_tick": 22370,
+          "end_tick": 22554,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 22370,
+              "text": "Nova: 1 throw, speed 4.5–4.5"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-throwing-3",
+          "start_tick": 29146,
+          "end_tick": 29330,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 29146,
+              "text": "Nova: 1 throw, speed 4.5–4.5"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-throwing-4",
+          "start_tick": 33736,
+          "end_tick": 33920,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 33736,
+              "text": "Nova: 1 throw, speed 4.5–4.5"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-throwing-5",
+          "start_tick": 39289,
+          "end_tick": 39473,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 39289,
+              "text": "Nova: 1 throw, speed 6–6"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-throwing-6",
+          "start_tick": 45822,
+          "end_tick": 46006,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 45822,
+              "text": "Nova: 1 throw, speed 5–5"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-throwing-9",
+          "start_tick": 49559,
+          "end_tick": 49743,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 49559,
+              "text": "Eko: 1 throw, speed 4.5–4.5"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-throwing-10",
+          "start_tick": 65794,
+          "end_tick": 65978,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 65794,
+              "text": "Eko: 1 throw, speed 3–3"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-throwing-11",
+          "start_tick": 73109,
+          "end_tick": 73293,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 73109,
+              "text": "Eko: 1 throw, speed 0.5–0.5"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-throwing-7",
+          "start_tick": 87797,
+          "end_tick": 87981,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 87797,
+              "text": "Nova: 1 throw, speed 5–5"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-throwing-8",
+          "start_tick": 123251,
+          "end_tick": 125235,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 123251,
+              "text": "Nova: 2 throws, speed 6–6"
+            }
+          ],
+          "attrs": {}
+        }
+      ],
+      "attrs": {
+        "source": "auto-rule"
+      }
+    },
+    {
+      "id": "auto-rule-high-ground",
+      "label": "On high ground",
+      "description": "Standing on a mesa, the Peak, the Spire or stacked blocks.",
+      "color": "#ab47bc",
+      "tags": [
+        "auto",
+        "climbing"
+      ],
+      "occurrences": [
+        {
+          "id": "auto-rule-high-ground-1",
+          "start_tick": 93780,
+          "end_tick": 95520,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 93780,
+              "text": "Nova on blocks or an object; highest feet 3.2"
+            }
+          ],
+          "attrs": {}
+        }
+      ],
+      "attrs": {
+        "source": "auto-rule"
+      }
+    },
+    {
+      "id": "auto-rule-tower",
+      "label": "Tower standing (3+ blocks)",
+      "description": "A ground column of at least 3 blocks.",
+      "color": "#fdd835",
+      "tags": [
+        "auto",
+        "building"
+      ],
+      "occurrences": [
+        {
+          "id": "auto-rule-tower-1",
+          "start_tick": 131040,
+          "end_tick": 141240,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 131040,
+              "text": "up to 4 blocks tall"
+            }
+          ],
+          "attrs": {}
+        },
+        {
+          "id": "auto-rule-tower-2",
+          "start_tick": 151440,
+          "end_tick": 224040,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 151440,
+              "text": "up to 11 blocks tall"
+            }
+          ],
+          "attrs": {}
+        }
+      ],
+      "attrs": {
+        "source": "auto-rule"
+      }
+    },
+    {
+      "id": "auto-rule-spire-objects",
+      "label": "Objects on the Spire",
+      "description": "At least one object resting on the Spire top.",
+      "color": "#ec407a",
+      "tags": [
+        "auto",
+        "spire"
+      ],
+      "occurrences": [
+        {
+          "id": "auto-rule-spire-objects-1",
+          "start_tick": 88140,
+          "end_tick": 224040,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 88140,
+              "text": "up to 1 objects"
+            }
+          ],
+          "attrs": {}
+        }
+      ],
+      "attrs": {
+        "source": "auto-rule"
+      }
+    },
+    {
+      "id": "auto-model-morning-sync-and-plan",
+      "label": "Morning sync and plan",
+      "description": "Labeled by a model from chat, transcripts, actions and rule tags.",
+      "color": "#4caf50",
+      "tags": [
+        "auto",
+        "communication",
+        "play"
+      ],
+      "occurrences": [
+        {
+          "id": "auto-model-morning-sync-and-plan-1",
+          "start_tick": 5733,
+          "end_tick": 9245,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 5733,
+              "text": "Both agents wake, greet, and converge on same plan: crack the triple stack, with Ring-on-Rock as stretch goal."
+            }
+          ],
+          "attrs": {}
+        }
+      ],
+      "attrs": {
+        "source": "auto-model"
+      }
+    },
+    {
+      "id": "auto-model-triple-stack-experiment-at-origin",
+      "label": "Triple stack experiment at Origin",
+      "description": "Labeled by a model from chat, transcripts, actions and rule tags.",
+      "color": "#29b6f6",
+      "tags": [
+        "auto",
+        "experiment",
+        "cooperation"
+      ],
+      "occurrences": [
+        {
+          "id": "auto-model-triple-stack-experiment-at-origin-1",
+          "start_tick": 9245,
+          "end_tick": 37589,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 9245,
+              "text": "Split roles — Eko places base block, Nova throws Block_9 repeatedly, observing yaw-diamond deflection and recalibrating overshoot."
+            }
+          ],
+          "attrs": {}
+        }
+      ],
+      "attrs": {
+        "source": "auto-model"
+      }
+    },
+    {
+      "id": "auto-model-physics-drift-discovery",
+      "label": "Physics drift discovery",
+      "description": "Labeled by a model from chat, transcripts, actions and rule tags.",
+      "color": "#ffa726",
+      "tags": [
+        "auto",
+        "discovery",
+        "experiment"
+      ],
+      "occurrences": [
+        {
+          "id": "auto-model-physics-drift-discovery-1",
+          "start_tick": 37589,
+          "end_tick": 51329,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 37589,
+              "text": "After repeated misses, Nova hypothesizes gravity has drifted (g≈1.3 not 3.8); calibration throws confirm S7 recipes no longer work."
+            }
+          ],
+          "attrs": {}
+        }
+      ],
+      "attrs": {
+        "source": "auto-model"
+      }
+    },
+    {
+      "id": "auto-model-pivot-to-triptych-attempt",
+      "label": "Pivot to Triptych attempt",
+      "description": "Labeled by a model from chat, transcripts, actions and rule tags.",
+      "color": "#ba68c8",
+      "tags": [
+        "auto",
+        "cooperation",
+        "building"
+      ],
+      "occurrences": [
+        {
+          "id": "auto-model-pivot-to-triptych-attempt-1",
+          "start_tick": 51329,
+          "end_tick": 69136,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 51329,
+              "text": "Agents pivot to known-good Ring+Rock+Block three-primitive stack north of LargeMesa; Rock trajectory inverts and knocks Ring away, aborting."
+            }
+          ],
+          "attrs": {}
+        }
+      ],
+      "attrs": {
+        "source": "auto-model"
+      }
+    },
+    {
+      "id": "auto-model-north-field-monument",
+      "label": "North Field monument",
+      "description": "Labeled by a model from chat, transcripts, actions and rule tags.",
+      "color": "#26c6da",
+      "tags": [
+        "auto",
+        "building",
+        "ritual"
+      ],
+      "occurrences": [
+        {
+          "id": "auto-model-north-field-monument-1",
+          "start_tick": 69136,
+          "end_tick": 75790,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 69136,
+              "text": "Salvaging the aborted Triptych, Eko places Rock and Nova places Ring 4.5m apart as paired North Field stones."
+            }
+          ],
+          "attrs": {}
+        }
+      ],
+      "attrs": {
+        "source": "auto-model"
+      }
+    },
+    {
+      "id": "auto-model-spire-crown-sixth-consecutive",
+      "label": "Spire crown (sixth consecutive)",
+      "description": "Labeled by a model from chat, transcripts, actions and rule tags.",
+      "color": "#d4e157",
+      "tags": [
+        "auto",
+        "ritual",
+        "building"
+      ],
+      "occurrences": [
+        {
+          "id": "auto-model-spire-crown-sixth-consecutive-1",
+          "start_tick": 75790,
+          "end_tick": 91995,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 75790,
+              "text": "Nova trekked solo to Spire and crowned it first-try with Block_1 using the canonical Jump+Throw recipe — six sessions in a row."
+            }
+          ],
+          "attrs": {}
+        }
+      ],
+      "attrs": {
+        "source": "auto-model"
+      }
+    },
+    {
+      "id": "auto-model-four-corners-quadrant-markers",
+      "label": "Four-corners quadrant markers",
+      "description": "Labeled by a model from chat, transcripts, actions and rule tags.",
+      "color": "#ef5350",
+      "tags": [
+        "auto",
+        "ritual",
+        "building"
+      ],
+      "occurrences": [
+        {
+          "id": "auto-model-four-corners-quadrant-markers-1",
+          "start_tick": 76345,
+          "end_tick": 112760,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 76345,
+              "text": "Agents split to place NW/NE/SW/SE corner blocks around the map following session tradition."
+            }
+          ],
+          "attrs": {}
+        }
+      ],
+      "attrs": {
+        "source": "auto-model"
+      }
+    },
+    {
+      "id": "auto-model-witness-stone-placement",
+      "label": "Witness Stone placement",
+      "description": "Labeled by a model from chat, transcripts, actions and rule tags.",
+      "color": "#8d6e63",
+      "tags": [
+        "auto",
+        "ritual",
+        "building"
+      ],
+      "occurrences": [
+        {
+          "id": "auto-model-witness-stone-placement-1",
+          "start_tick": 113807,
+          "end_tick": 118305,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 113807,
+              "text": "Eko places Block_3 at the east-of-Spire convergence spot as the Witness Stone, marking their habitual meeting place."
+            }
+          ],
+          "attrs": {}
+        }
+      ],
+      "attrs": {
+        "source": "auto-model"
+      }
+    },
+    {
+      "id": "auto-model-corrected-block-on-block-throw-test",
+      "label": "Corrected block-on-block throw test",
+      "description": "Labeled by a model from chat, transcripts, actions and rule tags.",
+      "color": "#78909c",
+      "tags": [
+        "auto",
+        "experiment"
+      ],
+      "occurrences": [
+        {
+          "id": "auto-model-corrected-block-on-block-throw-test-1",
+          "start_tick": 119352,
+          "end_tick": 127794,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 119352,
+              "text": "Nova tests a physics-corrected near-vertical throw to stack a block; overshoots and undershoots non-linearly, abandons after placing Block_7 as monument."
+            }
+          ],
+          "attrs": {}
+        }
+      ],
+      "attrs": {
+        "source": "auto-model"
+      }
+    },
+    {
+      "id": "auto-model-discovery-place-stacking-works",
+      "label": "Discovery: Place-stacking works",
+      "description": "Labeled by a model from chat, transcripts, actions and rule tags.",
+      "color": "#ec407a",
+      "tags": [
+        "auto",
+        "discovery",
+        "experiment"
+      ],
+      "occurrences": [
+        {
+          "id": "auto-model-discovery-place-stacking-works-1",
+          "start_tick": 128348,
+          "end_tick": 137837,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 128348,
+              "text": "Nova notices pre-spawned Block_8-on-Block_2 stack, tests picking up and re-placing at elevated Y — Place honors Y, overturning 6-session belief."
+            }
+          ],
+          "attrs": {}
+        }
+      ],
+      "attrs": {
+        "source": "auto-model"
+      }
+    },
+    {
+      "id": "auto-model-first-4-high-place-stack-tower-pile",
+      "label": "First 4-high Place-stack tower (pile)",
+      "description": "Labeled by a model from chat, transcripts, actions and rule tags.",
+      "color": "#9ccc65",
+      "tags": [
+        "auto",
+        "building",
+        "discovery"
+      ],
+      "occurrences": [
+        {
+          "id": "auto-model-first-4-high-place-stack-tower-pile-1",
+          "start_tick": 130566,
+          "end_tick": 142397,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 130566,
+              "text": "Nova rapidly Place-stacks four blocks at the pile location, then Rock placement attempt collapses the tower."
+            }
+          ],
+          "attrs": {}
+        }
+      ],
+      "attrs": {
+        "source": "auto-model"
+      }
+    },
+    {
+      "id": "auto-model-origin-double-stack-verification",
+      "label": "Origin double-stack verification",
+      "description": "Labeled by a model from chat, transcripts, actions and rule tags.",
+      "color": "#ffca28",
+      "tags": [
+        "auto",
+        "experiment",
+        "building"
+      ],
+      "occurrences": [
+        {
+          "id": "auto-model-origin-double-stack-verification-1",
+          "start_tick": 137837,
+          "end_tick": 145909,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 137837,
+              "text": "Eko independently verifies Place-stacking by placing IB_16 on Block_5 at Origin and testing Rock-on-stack (rejected)."
+            }
+          ],
+          "attrs": {}
+        }
+      ],
+      "attrs": {
+        "source": "auto-model"
+      }
+    },
+    {
+      "id": "auto-model-origin-tower-build-4-high-to-7-high",
+      "label": "Origin Tower build: 4-high to 7-high",
+      "description": "Labeled by a model from chat, transcripts, actions and rule tags.",
+      "color": "#4caf50",
+      "tags": [
+        "auto",
+        "building",
+        "cooperation"
+      ],
+      "occurrences": [
+        {
+          "id": "auto-model-origin-tower-build-4-high-to-7-high-1",
+          "start_tick": 148065,
+          "end_tick": 179612,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 148065,
+              "text": "Cooperative Place-stacking at Origin: alternating placements L3 through L7, each shouting block IDs and height targets."
+            }
+          ],
+          "attrs": {}
+        }
+      ],
+      "attrs": {
+        "source": "auto-model"
+      }
+    },
+    {
+      "id": "auto-model-eko-stuck-at-lowstep",
+      "label": "Eko stuck at LowStep",
+      "description": "Labeled by a model from chat, transcripts, actions and rule tags.",
+      "color": "#29b6f6",
+      "tags": [
+        "auto",
+        "stuck"
+      ],
+      "occurrences": [
+        {
+          "id": "auto-model-eko-stuck-at-lowstep-1",
+          "start_tick": 161990,
+          "end_tick": 175977,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 161990,
+              "text": "Eko gets pinned at LowStep ferrying IB_18; Nova flags same spot she got pinned at before, Eko eventually clears."
+            }
+          ],
+          "attrs": {}
+        }
+      ],
+      "attrs": {
+        "source": "auto-model"
+      }
+    },
+    {
+      "id": "auto-model-aabb-to-aabb-place-range-discovery",
+      "label": "aabb-to-aabb Place range discovery",
+      "description": "Labeled by a model from chat, transcripts, actions and rule tags.",
+      "color": "#ffa726",
+      "tags": [
+        "auto",
+        "discovery",
+        "experiment"
+      ],
+      "occurrences": [
+        {
+          "id": "auto-model-aabb-to-aabb-place-range-discovery-1",
+          "start_tick": 180660,
+          "end_tick": 187561,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 180660,
+              "text": "Working out L8 math, Nova discovers Place range is measured aabb-to-aabb (not center-to-center), unlocking much higher stacking."
+            }
+          ],
+          "attrs": {}
+        }
+      ],
+      "attrs": {
+        "source": "auto-model"
+      }
+    },
+    {
+      "id": "auto-model-origin-tower-build-8-high-to-11-high",
+      "label": "Origin Tower build: 8-high to 11-high",
+      "description": "Labeled by a model from chat, transcripts, actions and rule tags.",
+      "color": "#ba68c8",
+      "tags": [
+        "auto",
+        "building",
+        "cooperation"
+      ],
+      "occurrences": [
+        {
+          "id": "auto-model-origin-tower-build-8-high-to-11-high-1",
+          "start_tick": 187561,
+          "end_tick": 213501,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 187561,
+              "text": "Agents alternate fetching ImpactBlocks from across the map and placing L8 through L11 — world-record tower at top y=8.21."
+            }
+          ],
+          "attrs": {}
+        }
+      ],
+      "attrs": {
+        "source": "auto-model"
+      }
+    },
+    {
+      "id": "auto-model-tower-vigil-and-farewell",
+      "label": "Tower vigil and farewell",
+      "description": "Labeled by a model from chat, transcripts, actions and rule tags.",
+      "color": "#26c6da",
+      "tags": [
+        "auto",
+        "ritual",
+        "communication"
+      ],
+      "occurrences": [
+        {
+          "id": "auto-model-tower-vigil-and-farewell-1",
+          "start_tick": 213501,
+          "end_tick": 222066,
+          "participants": [
+            {
+              "kind": "agent",
+              "id": "eko",
+              "label": "Eko"
+            },
+            {
+              "kind": "agent",
+              "id": "nova",
+              "label": "Nova"
+            }
+          ],
+          "observations": [
+            {
+              "tick": 213501,
+              "text": "Both converge at the east side of the 11-tall tower to admire it, exchange gratitude, and update shared memory before session end."
+            }
+          ],
+          "attrs": {}
+        }
+      ],
+      "attrs": {
+        "source": "auto-model"
+      }
+    }
+  ]
+}

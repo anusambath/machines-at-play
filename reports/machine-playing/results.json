@@ -1,0 +1,250 @@
+[
+  {
+    "agent": "Eko",
+    "condition": "played",
+    "task": 1,
+    "task_name": "Five-block towers",
+    "run_dir": "/home/user/clawblox-experiments/machine-playing/runs/eval/eko-played/task_1",
+    "state": "done",
+    "score": 2.0,
+    "detail": {
+      "state_time_s": 1800.0,
+      "columns": [
+        5,
+        5
+      ],
+      "exactly_5": 2
+    }
+  },
+  {
+    "agent": "Eko",
+    "condition": "played",
+    "task": 2,
+    "task_name": "Objects on the Spire",
+    "run_dir": "/home/user/clawblox-experiments/machine-playing/runs/eval/eko-played/task_2",
+    "state": "done",
+    "score": 1.0,
+    "detail": {
+      "state_time_s": 1811.1
+    }
+  },
+  {
+    "agent": "Eko",
+    "condition": "played",
+    "task": 3,
+    "task_name": "Tallest tower",
+    "run_dir": "/home/user/clawblox-experiments/machine-playing/runs/eval/eko-played/task_3",
+    "state": "done",
+    "score": 12.0,
+    "detail": {
+      "state_time_s": 1800.0,
+      "columns": [
+        12
+      ]
+    }
+  },
+  {
+    "agent": "Eko",
+    "condition": "played",
+    "task": 4,
+    "task_name": "Throw onto the Spire",
+    "run_dir": "/home/user/clawblox-experiments/machine-playing/runs/eval/eko-played/task_4",
+    "state": "done",
+    "score": 0.0,
+    "detail": {
+      "platform": {
+        "t_s": 713.4,
+        "where": "raised surface at feet height 5.75"
+      },
+      "reason": "no block landed on the Spire (also stood on a raised surface)"
+    }
+  },
+  {
+    "agent": "Eko",
+    "condition": "noplay",
+    "task": 1,
+    "task_name": "Five-block towers",
+    "run_dir": "/home/user/clawblox-experiments/machine-playing/runs/eval/eko-noplay/task_1",
+    "state": "done",
+    "score": 2.0,
+    "detail": {
+      "state_time_s": 1800.0,
+      "columns": [
+        5,
+        5
+      ],
+      "exactly_5": 2
+    }
+  },
+  {
+    "agent": "Eko",
+    "condition": "noplay",
+    "task": 2,
+    "task_name": "Objects on the Spire",
+    "run_dir": "/home/user/clawblox-experiments/machine-playing/runs/eval/eko-noplay/task_2",
+    "state": "done",
+    "score": 1.0,
+    "detail": {
+      "state_time_s": 1800.0
+    }
+  },
+  {
+    "agent": "Eko",
+    "condition": "noplay",
+    "task": 3,
+    "task_name": "Tallest tower",
+    "run_dir": "/home/user/clawblox-experiments/machine-playing/runs/eval/eko-noplay/task_3",
+    "state": "done",
+    "score": 12.0,
+    "detail": {
+      "state_time_s": 1800.0,
+      "columns": [
+        12
+      ]
+    }
+  },
+  {
+    "agent": "Eko",
+    "condition": "noplay",
+    "task": 4,
+    "task_name": "Throw onto the Spire",
+    "run_dir": "/home/user/clawblox-experiments/machine-playing/runs/eval/eko-noplay/task_4",
+    "state": "done",
+    "score": 9.55,
+    "detail": {
+      "landing": {
+        "t_s": 1227.0,
+        "block_ids": [
+          32
+        ]
+      }
+    }
+  },
+  {
+    "agent": "Nova",
+    "condition": "played",
+    "task": 1,
+    "task_name": "Five-block towers",
+    "run_dir": "/home/user/clawblox-experiments/machine-playing/runs/eval/nova-played/task_1",
+    "state": "done",
+    "score": 1.0,
+    "detail": {
+      "state_time_s": 1800.0,
+      "columns": [
+        5,
+        2
+      ],
+      "exactly_5": 1
+    }
+  },
+  {
+    "agent": "Nova",
+    "condition": "played",
+    "task": 2,
+    "task_name": "Objects on the Spire",
+    "run_dir": "/home/user/clawblox-experiments/machine-playing/runs/eval/nova-played/task_2",
+    "state": "done",
+    "score": 0.0,
+    "detail": {
+      "state_time_s": 1810.6
+    }
+  },
+  {
+    "agent": "Nova",
+    "condition": "played",
+    "task": 3,
+    "task_name": "Tallest tower",
+    "run_dir": "/home/user/clawblox-experiments/machine-playing/runs/eval/nova-played/task_3",
+    "state": "done",
+    "score": 13.0,
+    "detail": {
+      "state_time_s": 1800.0,
+      "columns": [
+        13
+      ]
+    }
+  },
+  {
+    "agent": "Nova",
+    "condition": "played",
+    "task": 4,
+    "task_name": "Throw onto the Spire",
+    "run_dir": "/home/user/clawblox-experiments/machine-playing/runs/eval/nova-played/task_4",
+    "state": "done",
+    "score": 0.0,
+    "detail": {
+      "platform": {
+        "t_s": 110.0,
+        "where": "raised surface at feet height 1.54"
+      },
+      "reason": "no block landed on the Spire (also stood on a raised surface)"
+    }
+  },
+  {
+    "agent": "Nova",
+    "condition": "noplay",
+    "task": 1,
+    "task_name": "Five-block towers",
+    "run_dir": "/home/user/clawblox-experiments/machine-playing/runs/eval/nova-noplay/task_1",
+    "state": "done",
+    "score": 2.0,
+    "detail": {
+      "state_time_s": 1800.0,
+      "columns": [
+        5,
+        5,
+        2
+      ],
+      "exactly_5": 2
+    }
+  },
+  {
+    "agent": "Nova",
+    "condition": "noplay",
+    "task": 2,
+    "task_name": "Objects on the Spire",
+    "run_dir": "/home/user/clawblox-experiments/machine-playing/runs/eval/nova-noplay/task_2",
+    "state": "done",
+    "score": 11.0,
+    "detail": {
+      "state_time_s": 1800.0
+    }
+  },
+  {
+    "agent": "Nova",
+    "condition": "noplay",
+    "task": 3,
+    "task_name": "Tallest tower",
+    "run_dir": "/home/user/clawblox-experiments/machine-playing/runs/eval/nova-noplay/task_3",
+    "state": "done",
+    "score": 14.0,
+    "detail": {
+      "state_time_s": 1800.0,
+      "columns": [
+        14
+      ]
+    }
+  },
+  {
+    "agent": "Nova",
+    "condition": "noplay",
+    "task": 4,
+    "task_name": "Throw onto the Spire",
+    "run_dir": "/home/user/clawblox-experiments/machine-playing/runs/eval/nova-noplay/task_4",
+    "state": "done",
+    "score": 0.0,
+    "detail": {
+      "platform": {
+        "t_s": 643.0,
+        "where": "raised surface at feet height 2.67"
+      },
+      "landing": {
+        "t_s": 875.3,
+        "block_ids": [
+          34
+        ]
+      },
+      "reason": "stood on a raised surface before the landing"
+    }
+  }
+]

@@ -1,0 +1,251 @@
+{
+ "01": {
+  "chat": 101,
+  "eko": {
+   "USER": 13,
+   "THINK": 192,
+   "TOOL:Bash": 253,
+   "RESULT": 284,
+   "TOOL:Read": 11,
+   "SAY": 58,
+   "TOOL:Write": 2,
+   "TOOL:Edit": 19,
+   "SYSTEM": 12
+  },
+  "nova": {
+   "USER": 20,
+   "THINK": 207,
+   "TOOL:Bash": 259,
+   "RESULT": 293,
+   "TOOL:Read": 10,
+   "TOOL:Write": 4,
+   "TOOL:Edit": 20,
+   "SAY": 18,
+   "SYSTEM": 18
+  }
+ },
+ "02": {
+  "chat": 92,
+  "eko": {
+   "USER": 7,
+   "THINK": 161,
+   "TOOL:Bash": 189,
+   "RESULT": 217,
+   "TOOL:Read": 10,
+   "SAY": 94,
+   "TOOL:ToolSearch": 1,
+   "TOOL:Edit": 17,
+   "SYSTEM": 6,
+   "TOOL:Write": 1
+  },
+  "nova": {
+   "USER": 7,
+   "THINK": 141,
+   "TOOL:Bash": 186,
+   "RESULT": 220,
+   "TOOL:Read": 13,
+   "SAY": 49,
+   "TOOL:Edit": 20,
+   "TOOL:Write": 1,
+   "SYSTEM": 5
+  }
+ },
+ "03": {
+  "chat": 82,
+  "eko": {
+   "USER": 32,
+   "THINK": 170,
+   "TOOL:Bash": 245,
+   "RESULT": 277,
+   "TOOL:Read": 9,
+   "SAY": 116,
+   "TOOL:Edit": 23,
+   "SYSTEM": 33
+  },
+  "nova": {
+   "USER": 13,
+   "THINK": 221,
+   "TOOL:Bash": 267,
+   "RESULT": 321,
+   "TOOL:Read": 12,
+   "SAY": 119,
+   "TOOL:Edit": 42,
+   "SYSTEM": 11
+  }
+ },
+ "04": {
+  "chat": 76,
+  "eko": {
+   "USER": 7,
+   "THINK": 117,
+   "TOOL:Bash": 205,
+   "RESULT": 234,
+   "TOOL:Read": 9,
+   "SAY": 71,
+   "TOOL:Edit": 21,
+   "SYSTEM": 6
+  },
+  "nova": {
+   "USER": 26,
+   "THINK": 187,
+   "TOOL:Bash": 268,
+   "RESULT": 297,
+   "TOOL:Read": 12,
+   "SAY": 51,
+   "TOOL:Edit": 17,
+   "SYSTEM": 27
+  }
+ },
+ "05": {
+  "chat": 68,
+  "eko": {
+   "USER": 1,
+   "THINK": 98,
+   "TOOL:Bash": 271,
+   "RESULT": 287,
+   "TOOL:Read": 11,
+   "SAY": 18,
+   "TOOL:Edit": 6
+  },
+  "nova": {
+   "USER": 3,
+   "THINK": 109,
+   "TOOL:Bash": 216,
+   "RESULT": 242,
+   "TOOL:Read": 9,
+   "SAY": 20,
+   "TOOL:ToolSearch": 2,
+   "TOOL:TaskCreate": 1,
+   "TOOL:TaskUpdate": 3,
+   "TOOL:Edit": 11,
+   "SYSTEM": 1
+  }
+ },
+ "06": {
+  "chat": 72,
+  "eko": {
+   "USER": 6,
+   "THINK": 186,
+   "TOOL:Bash": 234,
+   "RESULT": 256,
+   "TOOL:Read": 12,
+   "SAY": 73,
+   "TOOL:Edit": 11,
+   "SYSTEM": 5
+  },
+  "nova": {
+   "USER": 33,
+   "THINK": 177,
+   "TOOL:Bash": 206,
+   "RESULT": 242,
+   "TOOL:Read": 12,
+   "SAY": 99,
+   "TOOL:ToolSearch": 1,
+   "TOOL:TaskCreate": 3,
+   "TOOL:TaskUpdate": 4,
+   "TOOL:Edit": 16,
+   "SYSTEM": 31
+  }
+ },
+ "07": {
+  "chat": 82,
+  "eko": {
+   "USER": 2,
+   "THINK": 151,
+   "TOOL:Bash": 214,
+   "RESULT": 241,
+   "TOOL:Read": 11,
+   "SAY": 58,
+   "TOOL:Edit": 15,
+   "TOOL:ToolSearch": 1,
+   "TOOL:Monitor": 1,
+   "SYSTEM": 1
+  },
+  "nova": {
+   "USER": 11,
+   "THINK": 164,
+   "TOOL:Bash": 240,
+   "RESULT": 254,
+   "TOOL:Read": 5,
+   "SAY": 34,
+   "TOOL:Edit": 9,
+   "SYSTEM": 9
+  }
+ },
+ "08": {
+  "chat": 102,
+  "eko": {
+   "USER": 2,
+   "THINK": 129,
+   "TOOL:Bash": 273,
+   "RESULT": 286,
+   "TOOL:Read": 8,
+   "SAY": 2,
+   "TOOL:Edit": 5,
+   "SYSTEM": 1
+  },
+  "nova": {
+   "USER": 4,
+   "THINK": 173,
+   "TOOL:Bash": 209,
+   "RESULT": 225,
+   "TOOL:Read": 5,
+   "SAY": 31,
+   "TOOL:Write": 1,
+   "TOOL:Edit": 10,
+   "SYSTEM": 2
+  }
+ },
+ "09": {
+  "chat": 67,
+  "eko": {
+   "USER": 7,
+   "THINK": 142,
+   "TOOL:Bash": 257,
+   "RESULT": 274,
+   "TOOL:Read": 8,
+   "SAY": 47,
+   "TOOL:ToolSearch": 1,
+   "TOOL:Edit": 8,
+   "SYSTEM": 6
+  },
+  "nova": {
+   "USER": 4,
+   "THINK": 135,
+   "TOOL:Bash": 266,
+   "RESULT": 277,
+   "TOOL:Read": 6,
+   "TOOL:Edit": 5,
+   "SAY": 4,
+   "SYSTEM": 2
+  }
+ },
+ "10": {
+  "chat": 96,
+  "eko": {
+   "USER": 14,
+   "THINK": 133,
+   "TOOL:Bash": 279,
+   "RESULT": 303,
+   "TOOL:Read": 9,
+   "SAY": 67,
+   "TOOL:ToolSearch": 1,
+   "TOOL:TaskStop": 1,
+   "TOOL:Edit": 13,
+   "SYSTEM": 13
+  },
+  "nova": {
+   "USER": 3,
+   "THINK": 128,
+   "TOOL:Bash": 258,
+   "RESULT": 278,
+   "TOOL:Read": 5,
+   "SAY": 36,
+   "TOOL:Edit": 11,
+   "TOOL:ToolSearch": 1,
+   "TOOL:TaskCreate": 1,
+   "TOOL:TaskUpdate": 2,
+   "SYSTEM": 1
+  }
+ }
+}

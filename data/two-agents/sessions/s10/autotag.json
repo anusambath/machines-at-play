@@ -1,0 +1,37 @@
+{
+  "session": "session_10",
+  "started": "2026-11-27T21:56:56+00:00",
+  "rules": {
+    "Together (within hearing range)": 7,
+    "Side by side (within 5 units)": 16,
+    "Talking (chat exchange)": 17,
+    "Carrying an object": 22,
+    "Throwing": 3,
+    "On high ground": 1,
+    "Tower standing (3+ blocks)": 1
+  },
+  "model": {
+    "Morning sync and Arch proposal": 1,
+    "Building the Arch": 1,
+    "Arch stands \u2014 world-first spanning structure": 1,
+    "Span-limit experiment": 1,
+    "Dismantle and rebuild into 2-arch arcade": 1,
+    "Rock throw to spawn blocks for mirror pillar": 1,
+    "Ferrying IBs and building mirror arch": 1,
+    "Arcade of Gates complete": 1,
+    "Lintel-on-lintel crown test": 1,
+    "Naming and declaring done": 1,
+    "Witness walk through the Gate": 1,
+    "Memory consolidation": 1,
+    "Twin Guardians plan and Rock throw": 1,
+    "First ritual convergence at Spire east": 1,
+    "Side-by-side witness at the Gate": 1,
+    "Four-sided circuit of the Gate": 1,
+    "Memory audit": 1,
+    "Line Monument horizontal Rock experiment": 1,
+    "Inversion rendezvous under the Gate": 1,
+    "Four-Compass Guardians sprint": 1,
+    "Final compass walk and sign-off": 1
+  },
+  "finished": "2026-11-27T21:57:43+00:00"
+}

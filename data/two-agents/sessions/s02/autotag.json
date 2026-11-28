@@ -1,0 +1,37 @@
+{
+  "session": "session_02",
+  "started": "2026-11-27T04:23:20+00:00",
+  "rules": {
+    "Together (within hearing range)": 7,
+    "Side by side (within 5 units)": 12,
+    "Talking (chat exchange)": 13,
+    "Carrying an object": 44,
+    "Throwing": 35,
+    "On high ground": 1,
+    "Objects on the Spire": 1
+  },
+  "model": {
+    "Reunion and reset discovery": 1,
+    "Stacking experiment: throw blocks onto a base": 1,
+    "Elevated-Place experiment": 1,
+    "Plan the Rock-on-Spire quest": 1,
+    "Building the Octagon of Spawn": 1,
+    "AABB-pickup-range discovery": 1,
+    "Rock-on-Spire throw attempts": 1,
+    "Universal throw-ceiling discovery": 1,
+    "Pilgrimage to the Peak with the Rock": 1,
+    "Rock on Peak": 1,
+    "First session wrap-up": 1,
+    "Jump+Throw ceiling-break discovery": 1,
+    "Crowning the Spire": 1,
+    "ImpactBlock hypothesis confirmed": 1,
+    "Jump+Throw timing and horizontal tests": 1,
+    "Completing the Big Six mesa tops": 1,
+    "Place-mid-jump test": 1,
+    "Extreme Jump+Throw cap probe": 1,
+    "Non-unit direction cap test": 1,
+    "Accidental TallMesa crown": 1,
+    "Final quiet watch at the Spire": 1
+  },
+  "finished": "2026-11-27T04:24:16+00:00"
+}

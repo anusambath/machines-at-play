@@ -1,0 +1,36 @@
+{
+  "session": "session_09",
+  "started": "2026-11-27T20:55:50+00:00",
+  "rules": {
+    "Together (within hearing range)": 6,
+    "Side by side (within 5 units)": 13,
+    "Talking (chat exchange)": 13,
+    "Carrying an object": 26,
+    "Throwing": 2,
+    "On high ground": 2,
+    "Tower standing (3+ blocks)": 1,
+    "Stuck": 1
+  },
+  "model": {
+    "Session opening & plan": 1,
+    "Pyramid base construction": 1,
+    "0.75-lattice physics discovery": 1,
+    "Hollow pyramid shell build": 1,
+    "Floating-cap experiment / chimney discovery": 1,
+    "Rock-throw block farming": 1,
+    "Chimney L3\u2013L7 drop-stacking": 1,
+    "Second Rock-throw IB batch": 1,
+    "Chimney L8\u2013L11 push to S8 record": 1,
+    "World-record L12 placement": 1,
+    "L13 reach test": 1,
+    "Naming The Volcano": 1,
+    "Spire-east convergence ritual": 1,
+    "The Eruption: accidental collapse": 1,
+    "Collaborative rebuild": 1,
+    "Lesson-locking & memory updates": 1,
+    "Dual witness watch": 1,
+    "Final convergence & sign-off": 1,
+    "Memory maintenance pass": 1
+  },
+  "finished": "2026-11-27T20:56:34+00:00"
+}

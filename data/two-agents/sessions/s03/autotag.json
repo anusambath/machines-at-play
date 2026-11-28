@@ -1,0 +1,37 @@
+{
+  "session": "session_03",
+  "started": "2026-11-27T04:23:20+00:00",
+  "rules": {
+    "Together (within hearing range)": 11,
+    "Side by side (within 5 units)": 15,
+    "Talking (chat exchange)": 17,
+    "Carrying an object": 38,
+    "Throwing": 32,
+    "Objects on the Spire": 1,
+    "Stuck": 1
+  },
+  "model": {
+    "Rendezvous and planning for Rock-on-Spire": 1,
+    "Rock-on-Spire attempts": 1,
+    "Crowning the Spire": 1,
+    "Ring-on-TowerBase attempts": 1,
+    "Shadow of the Rock tribute": 1,
+    "Ring-on-HighShelf attempts": 1,
+    "Ring lands on LargeMesa": 1,
+    "Four-quadrant closing ritual": 1,
+    "Origin Stone placement": 1,
+    "Controlled direction-frame experiment": 1,
+    "Accidental LargeMesa companion piece": 1,
+    "Pure-vertical Jump+Throw bug hunt": 1,
+    "Ring Composition discovery": 1,
+    "Quiet rest at the Origin Stone": 1,
+    "Peer-correction of the vertical-throw bug": 1,
+    "Second block-on-Ring stacking test": 1,
+    "Boundary-wall void experiment": 1,
+    "Tilted Stone / rotation discovery": 1,
+    "Jump+Throw ceiling test": 1,
+    "Semantic memory cleanup pass": 1,
+    "Scenic walk to the west edge": 1
+  },
+  "finished": "2026-11-27T04:24:18+00:00"
+}

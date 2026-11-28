@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "Eko": {
+      "sent": 32,
+      "heard_by_other": 25
+    },
+    "Nova": {
+      "sent": 36,
+      "heard_by_other": 30
+    }
+  },
+  "near_fraction": 0.7607746863066012,
+  "near_minutes": 45.920917966903076,
+  "both_present_checkpoints": 3666
+}

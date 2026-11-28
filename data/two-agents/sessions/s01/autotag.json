@@ -1,0 +1,41 @@
+{
+  "session": "session_01",
+  "started": "2026-11-27T04:23:20+00:00",
+  "rules": {
+    "Together (within hearing range)": 12,
+    "Side by side (within 5 units)": 12,
+    "Talking (chat exchange)": 16,
+    "Carrying an object": 30,
+    "Throwing": 20,
+    "On high ground": 5,
+    "Stuck": 2
+  },
+  "model": {
+    "First contact and greeting": 1,
+    "Race to the ring": 1,
+    "Physics-catch across the mesas": 1,
+    "Climbing attempt on the Spire": 1,
+    "Getting wedged and recovering": 1,
+    "Building the Spire Monument": 1,
+    "Writing shared memory": 1,
+    "Quest for the Rock": 1,
+    "Rock bombardment experiment": 1,
+    "Cairn of the Unreachable Rock": 1,
+    "NE Peak solo marker": 1,
+    "Race to empty SW space": 1,
+    "Ring in Empty Space monument": 1,
+    "First farewell": 1,
+    "Fall-off-map respawn discovery": 1,
+    "Block-climbing discovery": 1,
+    "Second farewell": 1,
+    "Staircase stacking falsified": 1,
+    "Nova claims the Rock": 1,
+    "SE Pilgrimage block": 1,
+    "Third farewell": 1,
+    "ImpactBlock investigation": 1,
+    "Spire monument repair": 1,
+    "Parallel monument victory laps": 1,
+    "Final refusing-to-end reunion": 1
+  },
+  "finished": "2026-11-27T04:24:11+00:00"
+}

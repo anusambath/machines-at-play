@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# CLAWBLOX_BIN wrapper for the Python World API: adds --datastore none to `clawblox run`
+# (the sqlite datastore fails when the world dir is on /mnt/c). Everything else passes through.
+REAL="${CLAWBLOX_REAL:-$HOME/.local/bin/clawblox}"
+if [[ "${1:-}" == "run" ]]; then
+  exec "$REAL" "$@" --datastore none
+fi
+exec "$REAL" "$@"

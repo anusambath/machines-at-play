@@ -1,0 +1,52 @@
+#!/bin/bash
+# Root helper for the two-agent experiment: bind-mounts the shared memory folder into an
+# agent's workspace (and unmounts it). Only accepts paths inside the runs root named in
+# /etc/duo-shared-mount.conf (one line: ROOT=/absolute/path), so moving the runs needs a
+# new ROOT= line there and no code change. Installed by install-mount-helper.sh.
+#   duo-shared-mount mount  <source-dir> <agent-workspace>/shared
+#   duo-shared-mount umount <agent-workspace>/shared
+# Accepted (after realpath):
+#   source  $ROOT/runs/shared | $ROOT/test-runs/shared
+#   target  $ROOT/(runs|test-runs)/<dir>/agents/(eko|nova)/workspace/shared
+set -euo pipefail
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+CONF=/etc/duo-shared-mount.conf
+REST_RE='^(runs|test-runs)/[A-Za-z0-9_.-]+/agents/(eko|nova)/workspace/shared$'
+
+config_error() { echo "duo-shared-mount: config error: $*" >&2; exit 4; }
+[[ -f "$CONF" && ! -L "$CONF" ]] || config_error "$CONF missing (run install-mount-helper.sh)"
+read -r owner mode < <(stat -c '%u %a' -- "$CONF")
+[[ "$owner" == 0 ]] || config_error "$CONF must be owned by root"
+(( (8#$mode & 8#022) == 0 )) || config_error "$CONF must not be group- or world-writable"
+[[ $(grep -c '^ROOT=' "$CONF") -eq 1 ]] || config_error "$CONF needs exactly one ROOT= line"
+ROOT=$(grep '^ROOT=' "$CONF")
+ROOT=${ROOT#ROOT=}
+[[ "$ROOT" == /* && "$ROOT" != / && "$ROOT" != */ ]] || config_error "ROOT must be absolute, not /, without a trailing slash"
+[[ "$ROOT" != *$'\r'* && "$ROOT" != *//* && "$ROOT" != *'/../'* && "$ROOT" != */.. ]] || config_error "ROOT is not a clean path"
+[[ -d "$ROOT" ]] || config_error "ROOT $ROOT does not exist"
+
+real() { realpath -e -- "$1"; }
+src_ok() { [[ "$1" == "$ROOT/runs/shared" || "$1" == "$ROOT/test-runs/shared" ]]; }
+dst_ok() {
+  [[ "$1" == "$ROOT/"* ]] || return 1
+  local rest=${1#"$ROOT/"}
+  [[ "$rest" =~ $REST_RE ]]
+}
+case "${1:-}" in
+  mount)
+    [[ $# -eq 3 ]] || { echo "usage: $0 mount SRC DST" >&2; exit 2; }
+    src=$(real "$2"); dst=$(real "$3")
+    src_ok "$src" || { echo "refusing source $src" >&2; exit 3; }
+    dst_ok "$dst" || { echo "refusing target $dst" >&2; exit 3; }
+    if mountpoint -q -- "$dst"; then echo "already mounted: $dst"; exit 0; fi
+    mount --bind -- "$src" "$dst"
+    ;;
+  umount)
+    [[ $# -eq 2 ]] || { echo "usage: $0 umount DST" >&2; exit 2; }
+    dst=$(real "$2")
+    dst_ok "$dst" || { echo "refusing target $dst" >&2; exit 3; }
+    mountpoint -q -- "$dst" || exit 0
+    umount -- "$dst" 2>/dev/null || umount -l -- "$dst"
+    ;;
+  *) echo "usage: $0 mount SRC DST | umount DST" >&2; exit 2 ;;
+esac

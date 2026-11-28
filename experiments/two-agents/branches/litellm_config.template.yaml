@@ -1,0 +1,14 @@
+# LiteLLM proxy for branch 10.4: lets Claude Code (Anthropic Messages API) drive GPT-5.5 on Bedrock (Converse API).
+# Credentials come from the same SSO-backed profile the other agents use; nothing secret is stored here.
+# Template: proxy.sh renders the @...@ values from the repo config into $DUO_RUNS_ROOT/proxy/litellm_config.yaml.
+model_list:
+  - model_name: @MAP_PROXY_MODEL_NAME@
+    litellm_params:
+      model: @MAP_PROXY_BEDROCK_MODEL@
+      aws_region_name: @MAP_AWS_REGION@
+      aws_profile_name: @MAP_BEDROCK_PROFILE@
+litellm_settings:
+  drop_params: true          # Anthropic-only parameters (cache_control, thinking budgets, ...) are dropped, not errors
+  request_timeout: 600
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

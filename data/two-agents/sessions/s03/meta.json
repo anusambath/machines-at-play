@@ -1,0 +1,45 @@
+{
+  "session": 3,
+  "of": 3,
+  "title": "Session 3/3",
+  "state": "done",
+  "duration_s": 3600,
+  "port": 8080,
+  "model": "us.anthropic.claude-opus-4-7",
+  "sandbox": true,
+  "speech": {
+    "mode": "proximity",
+    "hearing_radius": 30.0
+  },
+  "world_dir": "/mnt/c/Anu/clawbox/.agents/two-agents/world-run",
+  "out_dir": "/home/user/clawblox-experiments/two-agents/runs/session_03",
+  "claude_code_version": "2.1.332 (Claude Code)",
+  "clawblox_cli_version": "clawblox 0.1.5",
+  "created": "2026-11-27T03:18:10+00:00",
+  "events": [],
+  "agents": {
+    "eko": {
+      "name": "Eko",
+      "workspace_from": "/home/user/clawblox-experiments/two-agents/runs/session_02/agents/eko/workspace",
+      "agent_dir": "/home/user/clawblox-experiments/two-agents/runs/session_03/agents/eko",
+      "started": "2026-11-27T03:22:40+00:00"
+    },
+    "nova": {
+      "name": "Nova",
+      "workspace_from": "/home/user/clawblox-experiments/two-agents/runs/session_02/agents/nova/workspace",
+      "agent_dir": "/home/user/clawblox-experiments/two-agents/runs/session_03/agents/nova",
+      "started": "2026-11-27T03:22:45+00:00"
+    }
+  },
+  "attach": {
+    "eko": "TMUX_TMPDIR=/tmp/cbx-duo/runs-s03/eko tmux attach",
+    "nova": "TMUX_TMPDIR=/tmp/cbx-duo/runs-s03/nova tmux attach"
+  },
+  "aws_credentials_expire": "2026-11-27T15:21:54+00:00",
+  "spectator_url": "http://localhost:8080/?spectator_token=01c933c0-168a-4c35-b955-3e0667501693",
+  "world_log": "/home/user/clawblox-experiments/two-agents/runs/session_03/world/logs/world.log",
+  "agent_started": "2026-11-27T03:22:45+00:00",
+  "deadline": "2026-11-27T04:22:45+00:00",
+  "timer_end": "2026-11-27T04:22:45+00:00",
+  "ended": "2026-11-27T04:22:59+00:00"
+}
