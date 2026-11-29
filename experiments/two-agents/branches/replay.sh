@@ -21,7 +21,16 @@ case "${1:-}" in
         >"$R/runs-branches/replay-logs/$b.log" 2>&1 </dev/null &
       echo $! > "$R/runs-branches/replay-logs/$b.pid"
     done
-    sleep 8
+    # Loading a recording takes ~25 s; wait up to 60 s for every started port.
+    for _ in $(seq 1 30); do
+      all=1
+      for b in "${!PORTS[@]}"; do
+        [[ -f "$R/runs-branches/$b/recording.clawrec" ]] || continue
+        curl -s -m 2 -o /dev/null "http://127.0.0.1:${PORTS[$b]}/" || { all=0; break; }
+      done
+      (( all )) && break
+      sleep 2
+    done
     "$0" status
     ;;
   stop)
