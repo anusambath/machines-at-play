@@ -1,13 +1,13 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><title>Two agents, one island</title>
 <style>
-:root{--eko:#e53935;--nova:#1e5ee8;--bg:#0f1420;--panel:#171d2b;--line:#2a3247;--fg:#e6e9f0;--dim:#8a93a8}
+:root{--eko:#e53935;--nova:#1e5ee8;--orin:#2e9e4f;--sable:#8e44ad;--other:#9aa3b5;--bg:#0f1420;--panel:#171d2b;--line:#2a3247;--fg:#e6e9f0;--dim:#8a93a8}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:13px/1.4 system-ui,sans-serif}
 #app{display:grid;height:100vh;grid-template-rows:40px minmax(0,58fr) 74px minmax(0,42fr);grid-template-columns:62fr 38fr;gap:6px;padding:6px}
 header{grid-column:1/3;display:flex;align-items:center;gap:12px}
 header h1{font-size:15px;margin:0 8px 0 0}
-.eko{color:var(--eko)} .nova{color:var(--nova)}
+.eko{color:var(--eko)} .nova{color:var(--nova)} .orin{color:var(--orin)} .sable{color:var(--sable)} .other{color:var(--other)}
 select,button,input{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font:inherit}
 button{cursor:pointer} button:hover{border-color:#4a5677}
 .pill{padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600}
@@ -21,6 +21,7 @@ button{cursor:pointer} button:hover{border-color:#4a5677}
 .viewbtns button{padding:2px 8px;font-size:11px;text-transform:none;letter-spacing:0}
 .viewbtns button.on{background:#2b3550;border-color:#56628a}
 .viewbtns button.eko.on{border-color:var(--eko)} .viewbtns button.nova.on{border-color:var(--nova)}
+.viewbtns button.orin.on{border-color:var(--orin)} .viewbtns button.sable.on{border-color:var(--sable)} .viewbtns button.other.on{border-color:var(--other)}
 .hint{position:absolute;left:8px;bottom:8px;padding:3px 8px;border-radius:5px;background:rgba(15,20,32,.75);color:#c3cbe0;font-size:11px;pointer-events:none}
 #world .empty{flex:1;display:flex;align-items:center;justify-content:center;color:var(--dim)}
 #chat{grid-column:2}
@@ -63,7 +64,7 @@ button{cursor:pointer} button:hover{border-color:#4a5677}
 #taglist .sw{width:12px;height:12px;border-radius:2px;margin-top:3px}
 #taglist .tags{color:var(--dim);font-size:11px}
 #bar .time{font-variant-numeric:tabular-nums;min-width:110px;text-align:center}
-#agents{grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;gap:6px;min-height:0}
+#agents{grid-column:1/3;display:grid;grid-template-columns:repeat(2,1fr);gap:6px;min-height:0}
 .tabs{display:flex;gap:4px;margin-left:auto}
 .tabs button{padding:2px 8px;font-size:11px;text-transform:none;letter-spacing:0}
 .tabs button.on{background:#2b3550;border-color:#56628a}
@@ -108,7 +109,7 @@ button{cursor:pointer} button:hover{border-color:#4a5677}
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
 <body><div id="app">
 <header>
-  <h1>Two agents, one island &mdash; <span class="eko">Eko</span> &amp; <span class="nova">Nova</span></h1>
+  <h1 id="title">Two agents, one island &mdash; <span class="eko">Eko</span> &amp; <span class="nova">Nova</span></h1>
   <select id="session"></select><span id="mode" class="pill"></span>
   <span id="status" class="dim"></span>
   <span style="margin-left:auto" class="dim">Chat is proximity (heard within 30 units). Faded messages were not heard.</span>
@@ -116,8 +117,6 @@ button{cursor:pointer} button:hover{border-color:#4a5677}
 <section id="world" class="box"><h2>Island
   <span class="viewbtns">
     <button data-view="overview" class="on" title="Whole island; you move the camera">Overview</button>
-    <button data-view="eko" class="eko" title="Keep the camera on Eko">Follow Eko</button>
-    <button data-view="nova" class="nova" title="Keep the camera on Nova">Follow Nova</button>
   </span></h2>
   <div class="empty" id="world-empty">Loading…</div>
   <div class="hint" id="view-hint">drag: pan · right-drag or Shift+drag: rotate · wheel: zoom · W A S D: move (click the view first)</div>
@@ -146,8 +145,7 @@ button{cursor:pointer} button:hover{border-color:#4a5677}
     <label>Tags, comma-separated</label>
     <input type="text" id="tag-tags" placeholder="play, competition">
     <label>Who took part</label>
-    <div><label style="display:inline;color:var(--eko)"><input type="checkbox" id="tag-eko" checked> Eko</label>
-      &nbsp; <label style="display:inline;color:var(--nova)"><input type="checkbox" id="tag-nova" checked> Nova</label></div>
+    <div id="tag-who"></div>
     <label>Note (optional)</label>
     <textarea id="tag-note" placeholder="What happened"></textarea>
     <div class="row"><button id="tag-save">Save</button><button id="tag-cancel">Cancel</button><span class="err" id="tag-err"></span></div>
@@ -157,13 +155,14 @@ button{cursor:pointer} button:hover{border-color:#4a5677}
   <label title="Jump over stretches where nothing moves"><input type="checkbox" id="skip-idle"> skip idle time</label>
   <button id="follow" title="Keep panels scrolled to the latest item">follow ✓</button>
 </section>
-<section id="agents">
-  <div class="box" data-agent="eko"><h2><span class="eko">Eko</span><span class="tabs"></span></h2><div class="body feed"></div></div>
-  <div class="box" data-agent="nova"><h2><span class="nova">Nova</span><span class="tabs"></span></h2><div class="body feed"></div></div>
-</section>
+<section id="agents"></section>
 </div>
 <script>
-const AGENTS = { eko: 'Eko', nova: 'Nova' }
+// Players of the open session ([{id, name}] from /api/sessions); main sessions have Eko and Nova.
+const DEFAULT_PLAYERS = [{ id: 'eko', name: 'Eko' }, { id: 'nova', name: 'Nova' }]
+const COLORED = ['eko', 'nova', 'orin', 'sable']
+const pcls = (a) => (COLORED.includes(a) ? a : 'other')
+const agentIds = () => st.players.map((p) => p.id)
 const $ = (id) => document.getElementById(id)
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
 const api = (p) => fetch(p, { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(p + ' ' + r.status); return r.json() })
@@ -176,14 +175,47 @@ const rel = (t) => relTo(t, origin())
 
 const st = {
   sessions: [], k: null, live: false, start: null, end: null, now: null,
-  tb: null, replayPort: null, info: null, chat: [], thinking: { eko: [], nova: [] },
-  tab: { eko: 'thinking', nova: 'thinking' }, mem: { eko: {}, nova: {} }, sel: { eko: null, nova: null },
+  tb: null, replayPort: null, info: null, chat: [], players: [], thinking: {}, tab: {}, mem: {}, sel: {},
   follow: true, dragging: false, lastFetch: 0, lastMemFetch: 0,
 }
 
+const NUMBERS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six']
+const nameSpan = (p) => `<span class="${pcls(p.id)}">${esc(p.name)}</span>`
+
+// Builds everything that depends on who plays: title, Follow buttons, agent panels, tag checkboxes.
+function setPlayers(list) {
+  st.players = list && list.length ? list : DEFAULT_PLAYERS
+  const ids = agentIds()
+  st.thinking = Object.fromEntries(ids.map((a) => [a, []]))
+  st.mem = Object.fromEntries(ids.map((a) => [a, {}]))
+  st.sel = Object.fromEntries(ids.map((a) => [a, null]))
+  st.tab = Object.fromEntries(ids.map((a) => [a, st.tab[a] || 'thinking']))
+  const names = st.players.map(nameSpan)
+  const who = names.length > 1 ? names.slice(0, -1).join(', ') + ' &amp; ' + names[names.length - 1] : names.join('')
+  $('title').innerHTML = `${NUMBERS[ids.length] || ids.length} agents, one island &mdash; ${who}`
+  const vb = document.querySelector('.viewbtns')
+  vb.querySelectorAll('button:not([data-view=overview])').forEach((b) => b.remove())
+  for (const p of st.players) {
+    const b = document.createElement('button')
+    b.dataset.view = p.id
+    b.className = pcls(p.id)
+    b.title = `Keep the camera on ${p.name}`
+    b.textContent = `Follow ${p.name}`
+    vb.appendChild(b)
+  }
+  if (!ids.includes(st.view)) st.view = 'overview'
+  setupViewButtons()
+  $('agents').style.gridTemplateColumns = `repeat(${ids.length},1fr)`
+  $('agents').innerHTML = st.players.map((p) =>
+    `<div class="box" data-agent="${esc(p.id)}"><h2>${nameSpan(p)}<span class="tabs"></span></h2><div class="body feed"></div></div>`).join('')
+  $('tag-who').innerHTML = st.players.map((p) =>
+    `<label style="display:inline;color:var(--${pcls(p.id)})"><input type="checkbox" id="tag-${esc(p.id)}" checked> ${esc(p.name)}</label>`).join('\n      &nbsp; ')
+  setupTabs()
+}
+
 function setupTabs() {
-  for (const a of Object.keys(AGENTS)) {
-    const box = document.querySelector(`[data-agent=${a}]`)
+  for (const a of agentIds()) {
+    const box = document.querySelector(`[data-agent="${a}"]`)
     const tabs = box.querySelector('.tabs')
     for (const [id, label] of [['thinking', 'Thinking'], ['memory', 'Memory'], ['shared', 'Shared']]) {
       const b = document.createElement('button')
@@ -200,18 +232,22 @@ async function loadSessions() {
   st.sessions = data.sessions
   const sel = $('session')
   const cur = sel.value
-  sel.innerHTML = '<option value="live">● Follow live (moves to each new session)</option>' +
-    st.sessions.map((s) => `<option value="${s.session}">${esc(s.title)} — ${s.live ? 'LIVE' : esc(s.state)}</option>`).join('')
-  const live = st.sessions.find((s) => s.live)
-  sel.value = cur || (live ? 'live' : String((st.sessions[st.sessions.length - 1] || {}).session || 'live'))
+  const opt = (s) => `<option value="${esc(s.id)}">${esc(s.title)} — ${s.live ? 'LIVE' : esc(s.state)}</option>`
+  const mains = st.sessions.filter((s) => s.kind === 'main')
+  const branches = st.sessions.filter((s) => s.kind === 'branch')
+  sel.innerHTML = '<option value="live">● Follow live (moves to each new session)</option>' + mains.map(opt).join('') +
+    (branches.length ? `<optgroup label="Branches">${branches.map(opt).join('')}</optgroup>` : '')
+  const live = mains.find((s) => s.live)
+  sel.value = cur || (live ? 'live' : String((mains[mains.length - 1] || {}).id || 'live'))
   return data
 }
 
 async function openSession(k) {
   st.k = k
-  const s = st.sessions.find((x) => x.session === k)
+  const s = st.sessions.find((x) => x.id === k)
   st.live = !!(s && s.live)
-  st.chat = []; st.thinking = { eko: [], nova: [] }; st.mem = { eko: {}, nova: {} }; st.sel = { eko: null, nova: null }
+  st.chat = []
+  setPlayers(s && s.players)
   st.info = null; st.tb = null; st.replayPort = null
   $('mode').textContent = st.live ? 'LIVE' : 'REPLAY'
   $('mode').className = 'pill ' + (st.live ? 'live' : 'replay')
@@ -259,13 +295,16 @@ function sendView() {
   const f = $('world').querySelector('iframe')
   if (f && f.contentWindow) f.contentWindow.postMessage({ type: 'duo:camera', target: st.view }, '*')
 }
-document.querySelectorAll('.viewbtns button').forEach((b) => {
-  b.onclick = () => {
-    st.view = b.dataset.view
-    document.querySelectorAll('.viewbtns button').forEach((x) => x.classList.toggle('on', x === b))
-    sendView()
-  }
-})
+function setupViewButtons() {
+  document.querySelectorAll('.viewbtns button').forEach((b) => {
+    b.classList.toggle('on', b.dataset.view === st.view)
+    b.onclick = () => {
+      st.view = b.dataset.view
+      document.querySelectorAll('.viewbtns button').forEach((x) => x.classList.toggle('on', x === b))
+      sendView()
+    }
+  })
+}
 setInterval(() => { if (st.view !== 'overview') sendView() }, 3000)
 
 const replayUrl = (p) => `http://localhost:${st.replayPort}${p}`
@@ -295,14 +334,16 @@ async function tick() {
     const due = Date.now() - st.lastFetch > (st.live ? 4000 : 15000)
     if (due) {
       st.lastFetch = Date.now()
-      const [c, e, n] = await Promise.all([
-        api(`/api/session/${st.k}/chat`), api(`/api/session/${st.k}/thinking/eko`), api(`/api/session/${st.k}/thinking/nova`),
+      const k = st.k, ids = agentIds()
+      const [c, ...th] = await Promise.all([
+        api(`/api/session/${k}/chat`), ...ids.map((a) => api(`/api/session/${k}/thinking/${a}`)),
       ])
-      st.chat = c.messages; st.thinking = { eko: e.items, nova: n.items }
+      if (st.k !== k) return
+      st.chat = c.messages; st.thinking = Object.fromEntries(ids.map((a, i) => [a, th[i].items]))
       // Following live: earlier sessions' chat stays above, under its own session divider.
       const groups = []
       if (st.followLive) {
-        for (const s of st.sessions.filter((x) => x.session < st.k)) {
+        for (const s of st.sessions.filter((x) => x.kind === 'main' && x.session < Number(st.k))) {
           if (!st.chatCache[s.session] && s.state === 'done') st.chatCache[s.session] = await api(`/api/session/${s.session}/chat`)
           const g = st.chatCache[s.session]
           if (g) groups.push({ k: s.session, origin: g.origin, messages: g.messages, past: true })
@@ -313,7 +354,7 @@ async function tick() {
     }
     if (Date.now() - st.lastMemFetch > 3000) {
       st.lastMemFetch = Date.now()
-      for (const a of Object.keys(AGENTS)) {
+      for (const a of agentIds()) {
         if (st.tab[a] === 'thinking') continue
         const path = st.tab[a] === 'shared' ? `/api/session/${st.k}/shared?t=${now}` : `/api/session/${st.k}/memory/${a}?t=${now}`
         st.mem[a] = (await api(path)).files
@@ -322,7 +363,7 @@ async function tick() {
     if (st.live) $('status').textContent = `${fmtClock(now - origin())} into the session (ends at ${fmtClock(st.end - origin())}) · ${hhmm(now)} UTC`
     else $('status').textContent = `${hhmm(now)} UTC`
     renderChat(now)
-    for (const a of Object.keys(AGENTS)) renderAgent(a)
+    for (const a of agentIds()) renderAgent(a)
   } catch (err) {
     $('status').textContent = String(err.message || err)
   }
@@ -337,7 +378,7 @@ function stick(el, html, key) {
 }
 
 function renderChat(now) {
-  const total = (st.sessions.find((s) => s.session === st.k) || {}).title?.split('/')[1] || ''
+  const total = (st.sessions.find((s) => s.id === st.k) || {}).title?.split('/')[1] || ''
   let count = 0
   const html = (st.chatGroups || []).map((g) => {
     const msgs = g.past ? g.messages : g.messages.filter((m) => m.t <= now)
@@ -354,14 +395,15 @@ function renderChat(now) {
 }
 
 function renderAgent(a, force = false) {
-  const box = document.querySelector(`[data-agent=${a}]`)
+  const box = document.querySelector(`[data-agent="${a}"]`)
+  if (!box) return
   box.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === st.tab[a]))
   const body = box.querySelector('.body')
   const now = st.now
   if (now == null) return
   if (st.tab[a] === 'thinking') {
     body.className = 'body feed'
-    const items = st.thinking[a].filter((x) => x.t <= now).slice(-120)
+    const items = (st.thinking[a] || []).filter((x) => x.t <= now).slice(-120)
     const html = `<div class="divider">Session ${st.k}</div>` + (items.map((x) => {
       const label = x.kind === 'tool' ? esc(x.tool) : x.kind
       return `<div class="item ${x.kind}"><div class="meta">${rel(x.t)} · ${label}</div><pre>${esc(x.text)}</pre></div>`
@@ -529,7 +571,7 @@ async function saveTag() {
   const a = Math.min(st.mark.start, st.mark.end), z = Math.max(st.mark.start, st.mark.end)
   const body = {
     label: $('tag-label').value, tags: $('tag-tags').value, note: $('tag-note').value,
-    participants: ['eko', 'nova'].filter((x) => $('tag-' + x).checked), start_tick: a, end_tick: z,
+    participants: agentIds().filter((x) => $('tag-' + x)?.checked), start_tick: a, end_tick: z,
   }
   const r = await fetch(`/api/session/${st.k}/behaviors`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
   if (!r.ok) { $('tag-err').textContent = await r.text(); return }
@@ -592,10 +634,11 @@ st.chatCache = {}
 
 // Follow live: always show the newest session. When it ends, say so and wait for the next one.
 async function followTarget() {
-  const newest = st.sessions[st.sessions.length - 1]
+  const mains = st.sessions.filter((s) => s.kind === 'main')
+  const newest = mains[mains.length - 1]
   if (!newest) { $('world-empty').textContent = 'No session has started yet.'; return }
   if (newest.live) {
-    if (st.k !== newest.session || !st.live || st.waiting) await openSession(newest.session)
+    if (st.k !== newest.id || !st.live || st.waiting) await openSession(newest.id)
     return
   }
   if (newest.state === 'starting') {
@@ -606,7 +649,7 @@ async function followTarget() {
     st.waiting = true
     return
   }
-  if (st.k !== newest.session) await openSession(newest.session)
+  if (st.k !== newest.id) await openSession(newest.id)
   if (!st.waiting) {
     st.waiting = true
     $('world').querySelector('iframe')?.remove()
@@ -623,23 +666,23 @@ async function followTarget() {
 $('session').onchange = async () => {
   const v = $('session').value
   st.followLive = v === 'live'
-  if (st.followLive) { await loadSessions(); await followTarget() } else await openSession(Number(v))
+  if (st.followLive) { await loadSessions(); await followTarget() } else await openSession(v)
 }
 
 async function main() {
-  setupTabs()
+  setPlayers(DEFAULT_PLAYERS)
   await loadSessions()
   const v = $('session').value
   st.followLive = v === 'live'
   if (st.followLive) await followTarget()
-  else if (v) await openSession(Number(v))
+  else if (v) await openSession(v)
   setInterval(tick, 1000)
   // Pick up session changes without a reload.
   setInterval(async () => {
     await loadSessions().catch(() => {})
     if (st.followLive) return followTarget()
     // Watching a specific live session that has ended: switch it to its replay.
-    const cur = st.sessions.find((s) => s.session === st.k)
+    const cur = st.sessions.find((s) => s.id === st.k)
     if (st.live && cur && !cur.live) openSession(st.k)
   }, 5000)
 }

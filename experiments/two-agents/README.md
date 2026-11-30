@@ -92,7 +92,7 @@ materials/                   the paper's system prompt template and starting wor
 bin/clawblox-run             adds --datastore none to `clawblox run`
 system/                      root mount helper, its config and sudo rule, install script, AWS helper templates
 duo.py, duo.sh               run the sessions
-dashboard.py, dashboard.html live and replay viewer
+dashboard.py, dashboard.html live and replay viewer (main sessions and branches, any number of players)
 autotag.py                   automatic behavior tags
 branches/                    branch.py/branch.sh (newcomer sessions), proxy.sh, replay.sh, setup.sh,
                              sable_SOUL.md, litellm_config.template.yaml, checks/ (feasibility checks for 10.4)
@@ -109,7 +109,8 @@ Configuration comes from the repo `.env` (see `config.example.env`): `DUO_RUNS_R
 ```bash
 experiments/two-agents/world/build.sh          # once, and after editing world/mesa-world
 experiments/two-agents/duo.sh test             # one short test session in test-runs/
-experiments/two-agents/duo.sh dashboard        # live + replay dashboard on $DUO_DASHBOARD_PORT (test-runs on $DUO_DASHBOARD_TEST_PORT)
+experiments/two-agents/duo.sh dashboard        # live + replay dashboard on $DUO_DASHBOARD_PORT (test-runs on $DUO_DASHBOARD_TEST_PORT);
+                                               # also lists the branches (runs-branches/) with all three players
 experiments/two-agents/duo.sh replays start    # plain clawblox replay servers, one per agent per session
 experiments/two-agents/duo.sh autotag session 3   # re-tag a session (--rules-only / --model-only)
 experiments/two-agents/duo.sh status           # schedule and sessions
@@ -124,6 +125,15 @@ experiments/two-agents/branches/replay.sh start | stop | status           # bran
 
 Branches copy Eko's and Nova's memory from `$DUO_BRANCH_SOURCE` (default
 `$DUO_RUNS_ROOT/runs/session_10`); restore session 10 from the release zip first.
+
+The dashboard's session menu has the branches under *Branches*. A branch opens with one panel and
+one Follow button per player, and its replay runs on the branch's `DUO_BRANCH_REPLAY_PORTS` port with
+`worlds/world-branch`. GPT-Sable's thinking in 10.4 shows as `(encrypted)`.
+
+Replay view URL options (renderer, `world/mesa-world/renderer/src/index.js`):
+`?follow=<any player>` keeps the camera on that player (eko, nova, orin, sable);
+`?cam=x,y,z&zoom=<z>` (optional `&yaw=`, `&pitch=` in degrees) aims the camera at a fixed point once;
+`?labels=1` shows name labels. `analysis/captures.py` uses these for the report images.
 
 ## Requirements
 

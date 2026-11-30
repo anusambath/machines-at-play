@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """Dashboard for the two-agent experiment: island view, chat, and each agent's thinking and
-memory, side by side. Works for live sessions and for replays of finished ones.
+memory, side by side. Works for live sessions and for replays of finished ones, and for the
+three-player branch sessions in runs-branches/.
 
     dashboard.py [--port $DUO_DASHBOARD_PORT] [--test]     then open http://localhost:<port>/
+
+Sessions are identified by id: "1".."N" for runs/session_NN, the branch name (e.g. "10.2-orin")
+for runs-branches/<name>. Each session has its own players (meta.json "players", else Eko/Nova).
 
 Everything is keyed by wall-clock time. Live sessions use "now"; replays map the replay
 server's current tick to wall time, so chat, thinking and memory follow the timeline.
@@ -38,6 +42,8 @@ AGENTS = {"eko": "Eko", "nova": "Nova"}
 REPLAY_BASE_PORT = 9700
 HIDDEN_PARTS = {".claude", ".cache", ".config", ".local", ".npm", "node_modules", "__pycache__", ".venv"}
 RUNS = Path(os.environ["DUO_RUNS_ROOT"]) / "runs"
+BRANCHES = Path(os.environ["DUO_RUNS_ROOT"]) / "runs-branches"
+BRANCH_WORLD_DIR = Path(os.environ["DUO_RUNS_ROOT"]) / "worlds" / "world-branch"
 
 
 def parse_iso(value: str) -> float:
@@ -62,8 +68,60 @@ def session_dirs() -> list[Path]:
     return sorted(RUNS.glob("session_[0-9][0-9]"))
 
 
-def session_dir(k: int) -> Path:
-    return RUNS / f"session_{k:02d}"
+def branch_dirs() -> list[Path]:
+    """runs-branches/<name> folders whose meta.json names a branch."""
+    if not BRANCHES.is_dir():
+        return []
+    return sorted(d for d in BRANCHES.iterdir()
+                  if d.is_dir() and "branch" in (read_json(d / "meta.json", {}) or {}))
+
+
+class UnknownSession(LookupError):
+    pass
+
+
+def is_main(sid) -> bool:
+    return str(sid).isdigit()
+
+
+def session_dir(sid) -> Path:
+    """Main sessions by number ("3" or 3), branches by name; anything else is unknown."""
+    sid = str(sid)
+    if is_main(sid):
+        return RUNS / f"session_{int(sid):02d}"
+    for d in branch_dirs():
+        if d.name == sid:
+            return d
+    raise UnknownSession(f"unknown session {sid!r}")
+
+
+def players(sid) -> dict[str, str]:
+    """{label: name} for the session's players: meta.json "players", else Eko and Nova."""
+    try:
+        meta = read_json(session_dir(sid) / "meta.json", {}) or {}
+    except UnknownSession:
+        return {}
+    p = meta.get("players")
+    if isinstance(p, dict) and p:
+        return {str(k): str(v) for k, v in p.items()}
+    return dict(AGENTS)
+
+
+def branch_ports() -> dict[str, int]:
+    """DUO_BRANCH_REPLAY_PORTS ("10.2-orin=9722,...") as {branch: port}, as branches/replay.sh reads it."""
+    out = {}
+    for kv in os.environ.get("DUO_BRANCH_REPLAY_PORTS", "").split(","):
+        if "=" in kv:
+            name, port = kv.split("=", 1)
+            try:
+                out[name.strip()] = int(port)
+            except ValueError:
+                pass
+    return out
+
+
+def replay_port(sid) -> int | None:
+    return REPLAY_BASE_PORT + int(sid) if is_main(sid) else branch_ports().get(str(sid))
 
 
 def recording_path(out: Path) -> Path | None:
@@ -88,23 +146,29 @@ def transcript_path(agent_dir: Path) -> Path | None:
 # Data
 # --------------------------------------------------------------------------
 
+def session_info(sid: str, d: Path, kind: str) -> dict:
+    m = read_json(d / "meta.json", {}) or {}
+    info = {
+        "id": sid, "kind": kind, "title": m.get("title", d.name), "state": m.get("state"),
+        "live": m.get("state") in ("running", "world-started"),
+        "spectator_url": m.get("spectator_url"), "agent_started": m.get("agent_started"),
+        "deadline": m.get("deadline"), "has_recording": recording_path(d) is not None,
+        "replay_port": replay_port(sid),
+        "players": [{"id": a, "name": n} for a, n in players(sid).items()],
+    }
+    if kind == "main":
+        info["session"] = int(sid)
+    return info
+
+
 def sessions() -> list[dict]:
-    out = []
-    for d in session_dirs():
-        m = read_json(d / "meta.json", {}) or {}
-        k = int(d.name.split("_")[1])
-        out.append({
-            "session": k, "title": m.get("title", d.name), "state": m.get("state"),
-            "live": m.get("state") in ("running", "world-started"),
-            "spectator_url": m.get("spectator_url"), "agent_started": m.get("agent_started"),
-            "deadline": m.get("deadline"), "has_recording": recording_path(d) is not None,
-            "replay_port": REPLAY_BASE_PORT + k,
-        })
+    out = [session_info(str(int(d.name.split("_")[1])), d, "main") for d in session_dirs()]
+    out += [session_info(d.name, d, "branch") for d in branch_dirs()]
     return out
 
 
-def notices(k: int) -> list[dict]:
-    """End-of-session warnings the schedule typed into both agents (shown as 'Island' in chat)."""
+def notices(k) -> list[dict]:
+    """End-of-session warnings the schedule typed into the agents (shown as 'Island' in chat)."""
     out = []
     try:
         for line in (session_dir(k) / "notices.jsonl").read_text().splitlines():
@@ -116,11 +180,11 @@ def notices(k: int) -> list[dict]:
     return out
 
 
-def chat(k: int) -> list[dict]:
+def chat(k) -> list[dict]:
     return sorted(world_chat(k) + notices(k), key=lambda m: m["t"])
 
 
-def world_chat(k: int) -> list[dict]:
+def world_chat(k) -> list[dict]:
     rec = recording_path(session_dir(k))
     if not rec:
         return []
@@ -175,7 +239,7 @@ def tool_summary(name: str, inp: dict) -> str:
     return short(inp, 400)
 
 
-def thinking(k: int, label: str) -> list[dict]:
+def thinking(k, label: str) -> list[dict]:
     path = transcript_path(session_dir(k) / "agents" / label)
     items: list[dict] = []
     if not path:
@@ -203,6 +267,9 @@ def thinking(k: int, label: str) -> list[dict]:
                 kind = c.get("type")
                 if kind == "thinking" and c.get("thinking"):
                     items.append({"t": t, "kind": "thinking", "text": short(c["thinking"], 2000)})
+                elif kind == "redacted_thinking":
+                    # GPT-5.5 (branch 10.4) returns its reasoning encrypted: show that it thought.
+                    items.append({"t": t, "kind": "thinking", "text": "(encrypted)"})
                 elif kind == "text" and c.get("text"):
                     items.append({"t": t, "kind": "text", "text": short(c["text"], 2000)})
                 elif kind == "tool_use":
@@ -228,7 +295,7 @@ def visible(path: str) -> bool:
     return not (set(parts) & HIDDEN_PARTS) and not any(p.startswith(".") for p in parts)
 
 
-def file_events(k: int, label: str) -> list[tuple[float, list]]:
+def file_events(k, label: str) -> list[tuple[float, list]]:
     path = session_dir(k) / "agents" / label / "workspace.events.jsonl"
     events = []
     try:
@@ -244,7 +311,7 @@ def file_events(k: int, label: str) -> list[tuple[float, list]]:
     return events
 
 
-def files_at(k: int, label: str, t: float) -> dict[str, dict]:
+def files_at(k, label: str, t: float) -> dict[str, dict]:
     """{path: {sha256, size, changed_t}} for the agent's workspace at wall time t."""
     state: dict[str, dict] = {}
     for et, changes in file_events(k, label):
@@ -261,14 +328,14 @@ def files_at(k: int, label: str, t: float) -> dict[str, dict]:
     return state
 
 
-def memory(k: int, label: str, t: float) -> dict:
+def memory(k, label: str, t: float) -> dict:
     own = {p: v for p, v in files_at(k, label, t).items() if visible(p) and not p.startswith("shared/")}
     return {"files": own}
 
 
-def shared(k: int, t: float) -> dict:
+def shared(k, t: float) -> dict:
     merged: dict[str, dict] = {}
-    for label in AGENTS:
+    for label in players(k):
         for p, v in files_at(k, label, t).items():
             if p.startswith("shared/") and visible(p):
                 if p not in merged or v["changed_t"] > merged[p]["changed_t"]:
@@ -276,17 +343,17 @@ def shared(k: int, t: float) -> dict:
     return {"files": merged}
 
 
-def blob(k: int, label: str, sha: str) -> bytes | None:
+def blob(k, label: str, sha: str) -> bytes | None:
     if not re.fullmatch(r"[0-9a-f]{64}", sha):
         return None
-    for lab in [label] + [a for a in AGENTS if a != label]:
+    for lab in [label] + [a for a in players(k) if a != label]:
         p = session_dir(k) / "agents" / lab / "workspace-blobs" / sha[:2] / sha[2:4] / sha
         if p.exists():
             return p.read_bytes()
     return None
 
 
-def timebase(k: int) -> dict:
+def timebase(k) -> dict:
     """Maps replay ticks to wall time (paper's recipe: effective tick rate over the recording)."""
     rec = recording_path(session_dir(k))
     if not rec:
@@ -311,11 +378,11 @@ PALETTE = ["#f0c419", "#4caf50", "#ab47bc", "#ff7043", "#26c6da", "#ec407a", "#8
 _meta_lock = threading.Lock()
 
 
-def sidecar(k: int) -> Path:
+def sidecar(k) -> Path:
     return session_dir(k) / "recording.clawmeta.json"
 
 
-def load_behaviors(k: int) -> dict:
+def load_behaviors(k) -> dict:
     data = read_json(sidecar(k), None)
     if not isinstance(data, dict):
         data = {"schema_version": 1,
@@ -325,7 +392,7 @@ def load_behaviors(k: int) -> dict:
     return data
 
 
-def save_behaviors(k: int, data: dict) -> None:
+def save_behaviors(k, data: dict) -> None:
     path = sidecar(k)
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
@@ -335,7 +402,7 @@ def save_behaviors(k: int, data: dict) -> None:
 class file_lock:
     """Same lock file autotag.py uses, so their writes never interleave."""
 
-    def __init__(self, k: int):
+    def __init__(self, k):
         self.path = session_dir(k) / "recording.clawmeta.lock"
 
     def __enter__(self):
@@ -359,13 +426,17 @@ def slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:60] or "behavior"
 
 
-def add_tag(k: int, body: dict) -> dict:
+def add_tag(k, body: dict) -> dict:
     label = str(body.get("label") or "").strip()
     start, end = int(body["start_tick"]), int(body["end_tick"])
     if not label:
         raise ValueError("label is required")
     if end < start:
         start, end = end, start
+    who = players(k)
+    unknown = [a for a in body.get("participants") or [] if a not in who]
+    if unknown:
+        raise ValueError(f"not a player in this session: {', '.join(map(str, unknown))}")
     if not (session_dir(k) / "recording.clawrec").exists():
         raise ValueError("this session has no final recording yet; tag it after the session ends")
     with _meta_lock, file_lock(k):
@@ -385,8 +456,8 @@ def add_tag(k: int, body: dict) -> dict:
         n = 1 + max([int(m.group(1)) for o in beh["occurrences"]
                      if (m := re.search(r"-(\d+)$", str(o.get("id", ""))))] or [0])
         occ = {"id": f"{bid}-{n}", "start_tick": start, "end_tick": end,
-               "participants": [{"kind": "agent", "id": a, "label": AGENTS[a]}
-                                for a in body.get("participants") or [] if a in AGENTS],
+               "participants": [{"kind": "agent", "id": a, "label": who[a]}
+                                for a in body.get("participants") or []],
                "observations": []}
         note = str(body.get("note") or "").strip()
         if note:
@@ -397,7 +468,7 @@ def add_tag(k: int, body: dict) -> dict:
     return data
 
 
-def delete_tag(k: int, body: dict) -> dict:
+def delete_tag(k, body: dict) -> dict:
     with _meta_lock, file_lock(k):
         data = load_behaviors(k)
         for beh in data["behaviors"]:
@@ -408,7 +479,7 @@ def delete_tag(k: int, body: dict) -> dict:
     return data
 
 
-def keep_tag(k: int, body: dict) -> dict:
+def keep_tag(k, body: dict) -> dict:
     """Copy an automatic tag into your own tags (same label, times, participants, note)."""
     data = load_behaviors(k)
     beh = next((b for b in data["behaviors"] if b.get("id") == body.get("behavior_id")), None)
@@ -439,8 +510,12 @@ def replay_up(port: int) -> bool:
         return False
 
 
-def ensure_replay(k: int) -> dict:
-    port = REPLAY_BASE_PORT + k
+def ensure_replay(k) -> dict:
+    """Main sessions replay on 9700+k with WORLD_DIR; branches on their DUO_BRANCH_REPLAY_PORTS
+    port with the 3-player world-branch."""
+    port = replay_port(k)
+    if port is None:
+        return {"port": None, "up": False, "reason": f"no replay port for {k} in DUO_BRANCH_REPLAY_PORTS"}
     with _replay_lock:
         if replay_up(port):
             return {"port": port, "up": True}
@@ -448,11 +523,14 @@ def ensure_replay(k: int) -> dict:
         meta = read_json(out / "meta.json", {}) or {}
         if meta.get("state") in ("running", "world-started") or not (out / "recording.clawrec").exists():
             return {"port": port, "up": False, "reason": "session is live or has no recording yet"}
-        logs = RUNS / "replay-logs"
+        if is_main(k):
+            world, logs, name = WORLD_DIR, RUNS / "replay-logs", f"dashboard-session_{int(k):02d}.log"
+        else:
+            world, logs, name = BRANCH_WORLD_DIR, BRANCHES / "replay-logs", f"dashboard-{k}.log"
         logs.mkdir(parents=True, exist_ok=True)
         subprocess.Popen(["clawblox", "replay", str(out / "recording.clawrec"), "--port", str(port),
-                          "--world-dir", str(WORLD_DIR)],
-                         stdout=open(logs / f"dashboard-session_{k:02d}.log", "wb"), stderr=subprocess.STDOUT,
+                          "--world-dir", str(world)],
+                         stdout=open(logs / name, "wb"), stderr=subprocess.STDOUT,
                          stdin=subprocess.DEVNULL, start_new_session=True)
         for _ in range(90):
             if replay_up(port):
@@ -490,20 +568,22 @@ class Handler(BaseHTTPRequestHandler):
             if parts == ["api", "sessions"]:
                 return self.json({"sessions": sessions(), "now": time.time()})
             if len(parts) >= 3 and parts[0] == "api" and parts[1] == "session":
-                k = int(parts[2])
+                k = parts[2]
+                session_dir(k)  # unknown ids -> 404
+                who = players(k)
                 what = parts[3] if len(parts) > 3 else ""
                 t = float(q.get("t") or time.time())
                 if what == "timebase":
                     return self.json(timebase(k))
                 if what == "chat":
                     return self.json({"messages": chat(k), "origin": (timebase(k) or {}).get("created")})
-                if what == "thinking" and len(parts) > 4 and parts[4] in AGENTS:
+                if what == "thinking" and len(parts) > 4 and parts[4] in who:
                     return self.json({"items": thinking(k, parts[4])})
-                if what == "memory" and len(parts) > 4 and parts[4] in AGENTS:
+                if what == "memory" and len(parts) > 4 and parts[4] in who:
                     return self.json(memory(k, parts[4], t))
                 if what == "shared":
                     return self.json(shared(k, t))
-                if what == "blob" and len(parts) > 5 and parts[4] in AGENTS:
+                if what == "blob" and len(parts) > 5 and parts[4] in who:
                     data = blob(k, parts[4], parts[5])
                     if data is None:
                         return self.send(404, b"not found", "text/plain")
@@ -512,6 +592,8 @@ class Handler(BaseHTTPRequestHandler):
                     return self.json(ensure_replay(k))
                 if what == "behaviors":
                     return self.json(load_behaviors(k))
+            self.send(404, b"not found", "text/plain")
+        except UnknownSession:
             self.send(404, b"not found", "text/plain")
         except Exception as err:  # noqa: BLE001
             self.send(500, repr(err).encode(), "text/plain")
@@ -522,13 +604,16 @@ class Handler(BaseHTTPRequestHandler):
             length = int(self.headers.get("Content-Length") or 0)
             body = json.loads(self.rfile.read(length) or b"{}") if length else {}
             if len(parts) >= 4 and parts[:2] == ["api", "session"] and parts[3] == "behaviors":
-                k = int(parts[2])
+                k = parts[2]
+                session_dir(k)  # unknown ids -> 404
                 if len(parts) == 4:
                     return self.json(add_tag(k, body))
                 if parts[4] == "delete":
                     return self.json(delete_tag(k, body))
                 if parts[4] == "keep":
                     return self.json(keep_tag(k, body))
+            self.send(404, b"not found", "text/plain")
+        except UnknownSession:
             self.send(404, b"not found", "text/plain")
         except (ValueError, KeyError) as err:
             self.send(400, str(err).encode(), "text/plain")
@@ -537,14 +622,15 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main() -> None:
-    global RUNS
+    global RUNS, BRANCHES
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--port", type=int, default=int(os.environ.get("DUO_DASHBOARD_PORT", 9600)))
     ap.add_argument("--test", action="store_true", help="show test-runs/ instead of runs/")
     args = ap.parse_args()
     RUNS = Path(os.environ["DUO_RUNS_ROOT"]) / ("test-runs" if args.test else "runs")
+    BRANCHES = RUNS.parent / f"{RUNS.name}-branches"
     server = ThreadingHTTPServer(("0.0.0.0", args.port), Handler)
-    print(f"dashboard: http://localhost:{args.port}/  ({RUNS})", flush=True)
+    print(f"dashboard: http://localhost:{args.port}/  ({RUNS}, {BRANCHES})", flush=True)
     server.serve_forever()
 
 

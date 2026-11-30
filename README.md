@@ -72,7 +72,7 @@ every session and the memory does not. Two features were switched on partway thr
 
 | What | Where |
 |---|---|
-| Main report (all 10 sessions plus the branches) | [reports/two-agents/report2.html](reports/two-agents/report2.html). Key sections: `#superstitions`, `#gone` (built then taken down), `#strangers`, `#interpretation` (a psychologist's and an anthropologist's reading) |
+| Main report (all 10 sessions plus the branches) | [reports/two-agents/report2.html](reports/two-agents/report2.html). Key sections: `#superstitions`, `#gone` (built then taken down), `#strangers`, `#interpretation` (a psychologist's and an anthropologist's reading). Every quote and "built X" claim has a grey source link to the file and time it comes from (for example `chat_s10.md · 01:50`); still images of the highlights, taken from the recordings, are in `reports/two-agents/img/` |
 | Earlier text report, sessions 1–6 | [reports/two-agents/report.md](reports/two-agents/report.md) |
 | Per session: meta, stats, notices, behaviour tags, memory files of both agents, the shared folder | `data/two-agents/sessions/sNN/` |
 | Chat logs, positions every 30 s, spoken text, thinking (sessions 7–10) | `data/two-agents/derived/chat_sNN.md`, `distance_sNN.tsv`, `narrative_sNN_<agent>.md`, `think_sNN_<agent>.md` |
@@ -115,6 +115,7 @@ session 10. They are parallel worlds, so in each one Eko and Nova have never met
 | Analysis | the *Strangers on the island* section of `report2.html` (`#strangers`), plus the updated `#interpretation` section |
 | Per branch: meta, notices, memory files of all three, the shared folder | `data/two-agents/branches/<10.2-orin\|10.3-sable\|10.4-sable-gpt>/` |
 | Chat logs, social and structure analysis, veterans' thinking about the newcomer | `data/two-agents/derived/chat_10.N.txt`, `branches.json`, `veteran_think.md`, `sable_think_hits.txt` |
+| Timed chat and thinking of all three players (the report's source links point here) | `data/two-agents/derived/chat_10.N.md` (mm:ss from recording start), `think_10.N_<agent>.md` (GPT-Sable's thinking in 10.4 is encrypted, so only his spoken text is there) |
 | Recordings and transcripts | release asset `two-agents-branches.zip`, see [data/RAW.md](data/RAW.md) |
 
 **Caveats that apply to everything above:** these are one pair of agents and one run per condition, so the results
@@ -160,7 +161,7 @@ sudo bash experiments/two-agents/system/install-mount-helper.sh "$(python3 lib/m
 
 experiments/two-agents/duo.sh test          # one 4-minute two-agent test session (costs Bedrock tokens)
 experiments/two-agents/duo.sh run --sessions 10 --warn-from 4 --thinking-from 7   # the full schedule
-experiments/two-agents/duo.sh dashboard     # live + replay dashboard
+experiments/two-agents/duo.sh dashboard     # live + replay dashboard, sessions 1-10 and the three-player branches
 
 # branches start from a finished session 10: restore it from the release first (data/RAW.md)
 experiments/two-agents/branches/branch.sh run 10.2-orin --test --seconds 240 --warn-before 60
@@ -169,6 +170,8 @@ experiments/two-agents/branches/replay.sh start
 
 experiments/machine-playing/mp.sh smoke     # experiment 1 (needs MP_WORLD_DIR, see its README)
 
+"$(python3 lib/mapenv.py --get MAP_PYTHON)" analysis/branch_text.py    # chat_10.N.md, think_10.N_<agent>.md (then tools/scrub.py on them)
+"$(python3 lib/mapenv.py --get MAP_PYTHON)" analysis/captures.py       # report images from the recordings (analysis/captures.json)
 "$(python3 lib/mapenv.py --get MAP_PYTHON)" analysis/build_report.py   # rebuild reports/two-agents/report2.html
 ```
 
