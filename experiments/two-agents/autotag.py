@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Automatic behavior tags for two-agent sessions, written into the session's
-recording.clawmeta.json next to (never over) the tags you add by hand.
+"""Automatic behavior tags for two-agent sessions and three-player branches, written into the
+session's recording.clawmeta.json next to (never over) the tags you add by hand.
 
     autotag.py session N [--test] [--rules-only | --model-only]   tag one finished session
+    autotag.py branch NAME [--test]   rule tags for runs-branches/NAME (players from its meta.json)
     autotag.py watch [--test]     tag each session as soon as it finishes (runs until the schedule ends)
 
 Two sources, kept apart by attrs.source so they can be shown, hidden or deleted separately:
@@ -16,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import fcntl
+import itertools
 import json
 import math
 import os
@@ -86,6 +88,9 @@ class Session:
     def __init__(self, out: Path):
         self.out = out
         self.rec = se.Recording(out / "recording.clawrec")
+        # Players from meta.json ({label: Name}); main sessions fall back to Eko and Nova.
+        listed = (mp.read_json(out / "meta.json", {}) or {}).get("players")
+        self.names = tuple(str(v) for v in listed.values()) if isinstance(listed, dict) and listed else AGENT_NAMES
         db = self.rec.db
         self.first = db.execute("select min(tick) from checkpoints").fetchone()[0] or 0
         last = max(db.execute("select max(tick) from checkpoints").fetchone()[0] or 0,
@@ -100,7 +105,7 @@ class Session:
             players = {}
             for p in state.get("players") or []:
                 name = str(p.get("name") or "")
-                if name in AGENT_NAMES and p.get("position"):
+                if name in self.names and p.get("position"):
                     players[name] = p
                     self.ids[str(p.get("id"))] = name
             self.samples.append((tick, players, state))
@@ -200,20 +205,20 @@ def behavior(bid: str, label: str, desc: str, color: str, tags: list[str], occs:
 def rule_tags(s: Session) -> list[dict]:
     out: list[dict] = []
     R = s.rate
-    both = [(t, ps) for t, ps, _ in s.samples if all(n in ps for n in AGENT_NAMES)]
-
-    def dist(ps):
-        return math.dist(ps["Eko"]["position"], ps["Nova"]["position"])
-
-    # Together (hearing range) and side by side.
+    # Together (hearing range) and side by side, for every pair of players.
     for key, label, limit, gap, min_s in (("together", "Together (within hearing range)", HEARING, 10, 30),
                                           ("side-by-side", "Side by side (within 5 units)", 5.0, 5, 15)):
-        occs = []
-        for i, (a, b) in enumerate(intervals([(t, dist(ps) <= limit) for t, ps in both], R, gap, min_s), 1):
-            occs.append(occurrence(f"auto-rule-{key}", i, a, b, list(AGENT_NAMES),
-                                   f"{(b - a) / R / 60:.1f} min within {limit:g} units"))
+        spans = []
+        for x, y in itertools.combinations(s.names, 2):
+            both = [(t, ps) for t, ps, _ in s.samples if x in ps and y in ps]
+            flags = [(t, math.dist(ps[x]["position"], ps[y]["position"]) <= limit) for t, ps in both]
+            spans += [(a, b, [x, y]) for a, b in intervals(flags, R, gap, min_s)]
+        spans.sort(key=lambda sp: sp[0])
+        occs = [occurrence(f"auto-rule-{key}", i, a, b, who, f"{(b - a) / R / 60:.1f} min within {limit:g} units")
+                for i, (a, b, who) in enumerate(spans, 1)]
+        who_desc = "Both agents" if len(s.names) == 2 else "Two players"
         if occs:
-            out.append(behavior(f"auto-rule-{key}", label, f"Both agents within {limit:g} units of each other.",
+            out.append(behavior(f"auto-rule-{key}", label, f"{who_desc} within {limit:g} units of each other.",
                                 RULE_COLORS[key], ["auto", "proximity"], occs, "auto-rule"))
 
     # Talking: chat messages less than 60 s apart, at least 2 messages.
@@ -223,7 +228,7 @@ def rule_tags(s: Session) -> list[dict]:
             cluster.append(m)
             continue
         if len(cluster) >= 2:
-            who = sorted({c["sender"] for c in cluster if c["sender"] in AGENT_NAMES})
+            who = sorted({c["sender"] for c in cluster if c["sender"] in s.names})
             heard = sum(1 for c in cluster if c["heard"])
             occs.append(occurrence("auto-rule-talking", len(occs) + 1, cluster[0]["tick"], cluster[-1]["tick"] + int(3 * R),
                                    who, f"{len(cluster)} messages, {heard} heard"))
@@ -279,7 +284,7 @@ def rule_tags(s: Session) -> list[dict]:
 
     # High ground: standing (not airborne) with feet clearly above the ground.
     high_occs = []
-    for name in AGENT_NAMES:
+    for name in s.names:
         series, where = [], {}
         for t, ps, state in s.samples:
             p = ps.get(name)
@@ -325,9 +330,9 @@ def rule_tags(s: Session) -> list[dict]:
             out.append(behavior(f"auto-rule-{key}", label, desc, RULE_COLORS[key], tags, occs, "auto-rule"))
 
     # Stuck: 3+ MoveTo in 20 s while moving less than 1.5 units.
-    pos = {name: [(t, ps[name]["position"]) for t, ps, _ in s.samples if name in ps] for name in AGENT_NAMES}
+    pos = {name: [(t, ps[name]["position"]) for t, ps, _ in s.samples if name in ps] for name in s.names}
     stuck_occs = []
-    for name in AGENT_NAMES:
+    for name in s.names:
         moves = [t for t, n, kind, _ in s.inputs if n == name and kind == "MoveTo"]
         track = pos[name]
         flags = []
@@ -490,7 +495,7 @@ def model_tags(s: Session, rules: list[dict]) -> tuple[list[dict], dict]:
             tag = str(tag).strip().lower()
             if tag and tag not in g["tags"]:
                 g["tags"].append(tag)
-        who = [w for w in it.get("participants") or [] if w in AGENT_NAMES]
+        who = [w for w in it.get("participants") or [] if w in s.names]
         g["occurrences"].append(occurrence(bid, len(g["occurrences"]) + 1, s.tick_at(a), s.tick_at(b), who,
                                            str(it.get("note") or "")[:400]))
     for g in groups.values():
@@ -556,8 +561,8 @@ def watch(runs: Path) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["session", "watch"])
-    ap.add_argument("n", nargs="?", type=int)
+    ap.add_argument("cmd", choices=["session", "branch", "watch"])
+    ap.add_argument("n", nargs="?", help="session number, or branch name for 'branch'")
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--rules-only", action="store_true")
     ap.add_argument("--model-only", action="store_true")
@@ -566,9 +571,16 @@ def main() -> int:
     if args.cmd == "watch":
         watch(runs)
         return 0
-    if not args.n:
+    if args.cmd == "branch":
+        # Rules only: the model prompt describes the two-agent sessions.
+        out = runs.parent / f"{runs.name}-branches" / str(args.n or "")
+        if not args.n or "/" in args.n or not (out / "recording.clawrec").exists():
+            ap.error(f"no branch recording at {out}")
+        print(json.dumps(tag_session(out, True, False), indent=2))
+        return 0
+    if not args.n or not args.n.isdigit():
         ap.error("session needs a number")
-    print(json.dumps(tag_session(runs / f"session_{args.n:02d}", not args.model_only, not args.rules_only), indent=2))
+    print(json.dumps(tag_session(runs / f"session_{int(args.n):02d}", not args.model_only, not args.rules_only), indent=2))
     return 0
 
 

@@ -113,6 +113,7 @@ experiments/two-agents/duo.sh dashboard        # live + replay dashboard on $DUO
                                                # also lists the branches (runs-branches/) with all three players
 experiments/two-agents/duo.sh replays start    # plain clawblox replay servers, one per agent per session
 experiments/two-agents/duo.sh autotag session 3   # re-tag a session (--rules-only / --model-only)
+experiments/two-agents/duo.sh autotag branch 10.4-sable-gpt   # rule tags for a three-player branch
 experiments/two-agents/duo.sh status           # schedule and sessions
 experiments/two-agents/duo.sh run --sessions 12 --warn-from 4 --thinking-from 7   # continue (done sessions are skipped)
 experiments/two-agents/duo.sh stop             # stop a running schedule, agents and world

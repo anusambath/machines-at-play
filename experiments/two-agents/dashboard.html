@@ -270,7 +270,8 @@ async function openSession(k) {
     const r = await api(`/api/session/${k}/replay`)
     if (!r.up) { $('world-empty').textContent = r.reason || 'Replay server is not running.'; return }
     st.replayPort = r.port
-    mountWorld(`http://localhost:${r.port}/?viewport=1`)
+    // Branch worlds tint Nova and Sable alike, so three-player replays show name labels.
+    mountWorld(`http://localhost:${r.port}/?viewport=1${s.kind === 'branch' ? '&labels=1' : ''}`)
     await post('/replay/speed?value=' + $('speed').value)
   }
   st.mark = { start: null, end: null }
