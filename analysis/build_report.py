@@ -8,10 +8,14 @@ Placeholders in the template:
   {{top:SS:x0:x1:z0:z1}}     top view of the same kind of window
   {{finals}}                small multiples: where things ended up, all 10 sessions
   {{complexity}}            chart of structure complexity per session
+  {{src:REL|NEEDLE}}        source link: the first line of data/two-agents/REL containing NEEDLE (see
+                            analysis/citations.py); several sources separated by ';;'. Any needle that is not
+                            found stops the build with exit 1.
 Run:  python3 analysis/build_report.py   (stdlib only)
 """
 import paths  # repo paths from .env (analysis/paths.py)
-import json, re, html
+import json, re, html, sys
+import citations
 from pathlib import Path
 
 HERE = Path(__file__).parent  # template location
@@ -206,6 +210,32 @@ def complexity():
     return "".join(out)
 
 
+SRC = re.compile(r"\{\{src:([^}]*)\}\}")
+
+
+def sources(t):
+    """Replace every {{src:...}} with source links; exit 1 listing any that do not resolve."""
+    bad = []
+
+    def one(m):
+        links = []
+        for part in m.group(1).split(";;"):
+            rel, _, needle = part.partition("|")
+            try:
+                r = citations.resolve(paths.REPO, "data/two-agents/" + rel.strip(), html.unescape(needle))
+            except LookupError as e:
+                bad.append(str(e))
+                continue
+            links.append(f'<a class="src" href="{esc(r["url"])}">{esc(r["label"])}</a>')
+        return " ".join(links)
+    t = SRC.sub(one, t)
+    if bad:
+        for b in bad:
+            print("unresolved citation:", b, file=sys.stderr)
+        sys.exit(1)
+    return t
+
+
 def main():
     t = (HERE / "report2.template.html").read_text(encoding="utf-8")
     t = t.replace("{{island_map}}", island_map()).replace("{{finals}}", finals()).replace("{{complexity}}", complexity())
@@ -244,6 +274,7 @@ def main():
     t = re.sub(r"\{\{btop:([\w.-]+):([-\d.]+):([-\d.]+):([-\d.]+):([-\d.]+):?(\d*)\}\}", brtop, t)
     t = re.sub(r"\{\{snap:(\d\d@[\d.]+):([-\d.]+):([-\d.]+):([-\d.]+):([-\d.]+):([^}]*)\}\}", sn, t)
     t = re.sub(r"\{\{top:(\d\d):([-\d.]+):([-\d.]+):([-\d.]+):([-\d.]+)\}\}", tv, t)
+    t = sources(t)
     paths.REPORTS.mkdir(parents=True, exist_ok=True)
     (paths.REPORTS / "report2.html").write_text(t, encoding="utf-8")
     print("wrote", paths.REPORTS / "report2.html", len(t), "bytes")

@@ -8,7 +8,8 @@
 Patterns: AWS access key ids, aws_secret_access_key assignments, LiteLLM
 local keys, GitHub tokens, plus the private terms from .env (see
 tools/scrub.py), matched case-insensitively. Prints `file: pattern xN` per hit
-and exits 1 if anything matched, 2 on usage/config errors.
+and exits 1 if anything matched, 2 on usage/config errors. The repo's own GitHub
+URL prefix (scrub.allowed()) is not counted as a private-term hit.
 """
 import re
 import subprocess
@@ -36,11 +37,17 @@ def build_patterns(terms):
     priv += [(f"private:word{i + 1}", w) for i, w in enumerate(terms["words"])]
     for name, val in priv:
         pats.append((name, re.compile(re.escape(val.encode("utf-8")), re.IGNORECASE)))
+    allow = re.compile(b"|".join(re.escape(a.encode("utf-8")) for a in scrub.allowed(terms)), re.IGNORECASE)
+    pats.insert(0, ("", allow))
     return pats
 
 
 def scan_bytes(data, pats):
+    """Hits per pattern name. A leading ("", rx) entry is an allowlist, blanked out before matching."""
     hits = {}
+    if pats and pats[0][0] == "":
+        data = pats[0][1].sub(b" ", data)
+        pats = pats[1:]
     for name, rx in pats:
         n = len(rx.findall(data))
         if n:

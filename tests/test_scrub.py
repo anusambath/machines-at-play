@@ -1,4 +1,5 @@
 import contextlib
+import importlib.util
 import io
 import os
 import sqlite3
@@ -47,6 +48,20 @@ class ScrubTest(unittest.TestCase):
         out = self.sc.text(s)
         self.assertEqual(out, "cd /home/user/x; user; aws sso login --profile <aws-sso-profile>; "
                               "<org> and <org>; acct <aws-account-id>; mail <email>")
+
+    def test_repo_url_allowlist(self):
+        keep = "https://github.com/zqxuser/machines-at-play/blob/main/x.md?plain=1#L3"
+        s = f"{keep} /home/zqxuser/x https://github.com/zqxuser/other-repo/ github.com/zqxuser/machines-at-play/"
+        self.assertEqual(self.sc.text(s), f"{keep} /home/user/x https://github.com/user/other-repo/ "
+                                          "github.com/user/machines-at-play/")
+        spec = importlib.util.spec_from_file_location("secret_scan", REPO / "tools" / "secret-scan.py")
+        ss = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(ss)
+        pats = ss.build_patterns(scrub.load_terms(environ=dict(self.env)))
+        self.assertEqual(ss.scan_bytes(keep.encode(), pats), {})
+        for bad in ("/home/zqxuser/x", "https://github.com/zqxuser/other-repo/", "github.com/zqxuser/machines-at-play/",
+                    "https://github.com/zqxuser/machines-at-play-fork/"):
+            self.assertEqual(ss.scan_bytes(bad.encode(), pats), {"private:user": 1}, bad)
 
     def test_file_and_binary_skip(self):
         t = self.d / "a.json"

@@ -14,6 +14,9 @@ longest term wins:
 
 Files that are not UTF-8 text, and *.clawrec recordings, are skipped and
 listed. Recordings are handled by scrub_recording(src, dst).
+One exception: the repository's own GitHub URL prefix
+https://github.com/<user>/machines-at-play/ (used by the report's source
+links) is kept as is; see allowed(). Any other use of <user> is replaced.
 """
 import os
 import re
@@ -48,6 +51,14 @@ def load_terms(environ=None):
     }
 
 
+REPO_URL = "https://github.com/{user}/machines-at-play/"
+
+
+def allowed(terms):
+    """Exact strings that may contain private terms and are left alone (the repo's own GitHub URL)."""
+    return [REPO_URL.format(user=terms["user"])]
+
+
 def replacement_table(terms):
     """List of (search, replacement), longest search first."""
     table = {
@@ -66,10 +77,14 @@ class Scrubber:
     def __init__(self, terms):
         self.table = replacement_table(terms)
         self.lookup = {k.lower(): v for k, v in self.table}
-        self.rx = re.compile("|".join(re.escape(k) for k, _ in self.table), re.IGNORECASE)
+        for a in allowed(terms):
+            self.lookup[a.lower()] = None
+        # allowed strings come first, so at any position they win over the terms inside them
+        keys = allowed(terms) + [k for k, _ in self.table]
+        self.rx = re.compile("|".join(re.escape(k) for k in keys), re.IGNORECASE)
 
     def text(self, s):
-        return self.rx.sub(lambda m: self.lookup[m.group(0).lower()], s)
+        return self.rx.sub(lambda m: self.lookup[m.group(0).lower()] or m.group(0), s)
 
     def file(self, path, dry_run=False):
         """Scrub one file in place. Returns 'changed', 'clean' or 'skipped'."""
