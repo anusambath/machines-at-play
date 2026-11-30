@@ -1,0 +1,20 @@
+[
+  {"id": "s01_rock_summit", "session": "01", "t": "50:50", "view": "cam:-26,6,-30,0.9,100,30",
+   "caption": "Session 1: the Rock on Summit, with Eko and Nova at its east foot"},
+  {"id": "s05_spire_cairn", "session": "05", "t": "23:30", "view": "cam:-28,12,-34,1.3,90,20",
+   "caption": "Session 5: the Spire Cairn, the Rock on the Spire with a block on top, 23.95 m up; Nova at its foot"},
+  {"id": "s08_tower", "session": "08", "t": "58:10", "view": "cam:0.5,4,1,0.7,270,25",
+   "caption": "Session 8: the eleven-block tower at the Origin, Eko and Nova at its east side"},
+  {"id": "s09_volcano", "session": "09", "t": "30:40", "view": "cam:0.5,3.5,1.5,0.75,200,30",
+   "caption": "Session 9: the Volcano, a hollow shell around a twelve-block chimney"},
+  {"id": "s09_eruption", "session": "09", "t": "36:15", "view": "cam:1,1.5,-4.5,0.75,270,40",
+   "caption": "Session 9: after the eruption, the chimney's blocks in a trail to the south and Eko beside them"},
+  {"id": "s10_gate", "session": "10", "t": "25:25", "view": "cam:-0.5,1.8,0.5,0.6,180,30",
+   "caption": "Session 10: the Gate of Three with a Crown, Eko and Nova beside it"},
+  {"id": "b102_trefoil", "session": "10.2-orin", "t": "14:13", "view": "cam:1,1.5,-1,0.55,315,35",
+   "caption": "Branch 10.2: the Trefoil, with Orin, Eko and Nova"},
+  {"id": "b103_welcome_gate", "session": "10.3-sable", "t": "08:05", "view": "cam:0.5,1.2,0,0.65,200,35",
+   "caption": "Branch 10.3: the Welcome Gate, two guardian stones and the diamond Hearth Stone, finished by Eko and Nova while Sable was away"},
+  {"id": "b104_peak", "session": "10.4-sable-gpt", "t": "51:40", "view": "cam:27,12.5,31.5,0.65,180,30",
+   "caption": "Branch 10.4: Eko, Nova and Sable together on the Peak, 11 m up"}
+]

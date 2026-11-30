@@ -306,7 +306,7 @@ function createPlayerLabel(name, colorHex) {
   sprite.userData.isPlayerLabel = true;
   return sprite;
 }
-function applyPlayerIdentity(root, name, isSelf) {
+function applyPlayerIdentity(root, name, isSelf, reattachLabel) {
   const colorHex = PLAYER_COLORS[String(name || "").toLowerCase()];
   if (colorHex === void 0) return;
   const target = new THREE.Color(colorHex);
@@ -322,6 +322,8 @@ function applyPlayerIdentity(root, name, isSelf) {
   });
   if (!root.userData.playerLabel) {
     root.userData.playerLabel = createPlayerLabel(String(name), colorHex);
+    root.add(root.userData.playerLabel);
+  } else if (reattachLabel && root.userData.playerLabel.parent !== root) {
     root.add(root.userData.playerLabel);
   }
   root.userData.playerLabel.visible = !isSelf;
@@ -580,19 +582,31 @@ function createRenderer(ctx) {
   if (cameraModes?.api && ctx.runtime?.internal?.expose) {
     ctx.runtime.internal.expose("camera", cameraModes.api);
   }
-  const view = { follow: null, reset: false, rezoom: false };
+  const view = { follow: null, reset: false, rezoom: false, cam: null, labels: false };
   const applyViewRequest = (target) => {
-    const t = String(target || "").toLowerCase();
-    if (t === "eko" || t === "nova") {
-      if (view.follow !== t) view.rezoom = true;
-      view.follow = t;
-    } else if (t === "overview") {
+    const t = String(target || "").trim().toLowerCase();
+    if (t === "overview") {
       view.follow = null;
       view.reset = true;
+    } else if (t) {
+      if (view.follow !== t) view.rezoom = true;
+      view.follow = t;
     }
   };
   try {
-    applyViewRequest(new URLSearchParams(window.location.search).get("follow"));
+    const params = new URLSearchParams(window.location.search);
+    applyViewRequest(params.get("follow"));
+    const cam = String(params.get("cam") || "").split(",").map(Number);
+    if (cam.length === 3 && cam.every(Number.isFinite)) {
+      const zoom = Number(params.get("zoom"));
+      view.cam = { pan: { x: cam[0], y: cam[1], z: cam[2] } };
+      if (params.get("zoom") && Number.isFinite(zoom) && zoom > 0) view.cam.zoom = zoom;
+      const yaw = Number(params.get("yaw"));
+      if (params.get("yaw") && Number.isFinite(yaw)) view.cam.orbitYaw = yaw * Math.PI / 180;
+      const pitch = Number(params.get("pitch"));
+      if (params.get("pitch") && Number.isFinite(pitch)) view.cam.orbitPitch = pitch * Math.PI / 180;
+    }
+    view.labels = params.get("labels") === "1";
   } catch {
   }
   const compass = createCompass(ctx.canvas);
@@ -704,7 +718,7 @@ function createRenderer(ctx) {
         }
         const player = playerByRootPartId.get(entity.id);
         if (player) {
-          applyPlayerIdentity(obj, player.name, selfPlayerId !== null && String(player.id) === selfPlayerId);
+          applyPlayerIdentity(obj, player.name, selfPlayerId !== null && String(player.id) === selfPlayerId, view.labels);
         }
       }
     }
@@ -731,6 +745,9 @@ function createRenderer(ctx) {
       if (view.reset) {
         view.reset = false;
         cameraModes.api.resetSpectator({ x: cameraTarget.x, y: cameraTarget.y, z: cameraTarget.z });
+      } else if (view.cam && !view.follow) {
+        cameraModes.api.setSpectatorPose(view.cam);
+        view.cam = null;
       } else if (view.follow) {
         const followed = players.find((p) => String(p?.name || "").toLowerCase() === view.follow);
         if (followed && Array.isArray(followed.position)) {

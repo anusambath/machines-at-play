@@ -295,7 +295,7 @@ function createPlayerLabel(name, colorHex) {
 
 // Tints the player's model and keeps a name label above it. Meshes are re-checked every
 // frame because the GLB replaces the fallback capsule once it has loaded.
-function applyPlayerIdentity(root, name, isSelf) {
+function applyPlayerIdentity(root, name, isSelf, reattachLabel) {
   const colorHex = PLAYER_COLORS[String(name || '').toLowerCase()]
   if (colorHex === undefined) return
   const target = new THREE.Color(colorHex)
@@ -311,6 +311,10 @@ function applyPlayerIdentity(root, name, isSelf) {
   })
   if (!root.userData.playerLabel) {
     root.userData.playerLabel = createPlayerLabel(String(name), colorHex)
+    root.add(root.userData.playerLabel)
+  } else if (reattachLabel && root.userData.playerLabel.parent !== root) {
+    // The model controller empties root when the GLB loads, which drops the label.
+    // Only ?labels=1 puts it back, so agents' views and the dashboard stay as they were.
     root.add(root.userData.playerLabel)
   }
   // A player never sees its own label, so it can't block its first-person view.
@@ -619,22 +623,42 @@ export function createRenderer(ctx) {
     ctx.runtime.internal.expose('camera', cameraModes.api)
   }
 
-  // Two-agent dashboard: it embeds this view in an iframe and sends
-  // {type: 'duo:camera', target: 'eko' | 'nova' | 'overview'}. Following keeps the spectator
-  // camera centred on that agent; drag, right-drag and the wheel still move it around them.
-  // A ?follow=eko|nova URL parameter does the same.
-  const view = { follow: null, reset: false, rezoom: false }
+  // Dashboard camera: it embeds this view in an iframe and sends
+  // {type: 'duo:camera', target: <player name> | 'overview'}. Following keeps the spectator
+  // camera centred on that player (any name in the state, e.g. eko, nova, orin, sable);
+  // drag, right-drag and the wheel still move it around them.
+  // A ?follow=<player name> URL parameter does the same.
+  // ?cam=x,y,z[&zoom=z][&yaw=deg][&pitch=deg] aims the spectator camera at a fixed point once, on
+  // the first state (used by analysis/captures.py for stills of a structure); ?follow wins if both
+  // are given. zoom scales the default 25 m orbit distance; yaw is the camera's bearing from the
+  // point (0 = north/+z, 90 = east/+x, 180 = south, the default); pitch is its elevation (12-85, default 45).
+  // ?labels=1 keeps the players' name labels shown after their models load.
+  const view = { follow: null, reset: false, rezoom: false, cam: null, labels: false }
   const applyViewRequest = (target) => {
-    const t = String(target || '').toLowerCase()
-    if (t === 'eko' || t === 'nova') {
-      if (view.follow !== t) view.rezoom = true
-      view.follow = t
-    } else if (t === 'overview') {
+    const t = String(target || '').trim().toLowerCase()
+    if (t === 'overview') {
       view.follow = null
       view.reset = true
+    } else if (t) {
+      if (view.follow !== t) view.rezoom = true
+      view.follow = t
     }
   }
-  try { applyViewRequest(new URLSearchParams(window.location.search).get('follow')) } catch {}
+  try {
+    const params = new URLSearchParams(window.location.search)
+    applyViewRequest(params.get('follow'))
+    const cam = String(params.get('cam') || '').split(',').map(Number)
+    if (cam.length === 3 && cam.every(Number.isFinite)) {
+      const zoom = Number(params.get('zoom'))
+      view.cam = { pan: { x: cam[0], y: cam[1], z: cam[2] } }
+      if (params.get('zoom') && Number.isFinite(zoom) && zoom > 0) view.cam.zoom = zoom
+      const yaw = Number(params.get('yaw'))
+      if (params.get('yaw') && Number.isFinite(yaw)) view.cam.orbitYaw = yaw * Math.PI / 180
+      const pitch = Number(params.get('pitch'))
+      if (params.get('pitch') && Number.isFinite(pitch)) view.cam.orbitPitch = pitch * Math.PI / 180
+    }
+    view.labels = params.get('labels') === '1'
+  } catch {}
 
   // Compass for human viewers. The world's own definition (main.lua boundary walls):
   // North = +z, East = +x. Shown only when this view is embedded (the dashboard) or with
@@ -758,7 +782,7 @@ export function createRenderer(ctx) {
         }
         const player = playerByRootPartId.get(entity.id)
         if (player) {
-          applyPlayerIdentity(obj, player.name, selfPlayerId !== null && String(player.id) === selfPlayerId)
+          applyPlayerIdentity(obj, player.name, selfPlayerId !== null && String(player.id) === selfPlayerId, view.labels)
         }
       }
     }
@@ -792,6 +816,9 @@ export function createRenderer(ctx) {
       if (view.reset) {
         view.reset = false
         cameraModes.api.resetSpectator({ x: cameraTarget.x, y: cameraTarget.y, z: cameraTarget.z })
+      } else if (view.cam && !view.follow) {
+        cameraModes.api.setSpectatorPose(view.cam)
+        view.cam = null
       } else if (view.follow) {
         const followed = players.find((p) => String(p?.name || '').toLowerCase() === view.follow)
         if (followed && Array.isArray(followed.position)) {
