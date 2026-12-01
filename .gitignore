@@ -12,3 +12,6 @@ data/two-agents/derived/transcript_*.md
 **/agents/*/runtime/
 **/agents/*/sandbox-home/
 **/agents/*/home/
+
+# agent tools write task artifacts here
+.agents/
