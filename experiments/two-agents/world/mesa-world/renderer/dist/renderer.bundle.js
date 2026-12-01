@@ -283,7 +283,8 @@ function createCompass(canvas) {
   };
 }
 var PLAYER_COLORS = { eko: 15022389, nova: 1990376 };
-var PLAYER_TINT_STRENGTH = 0.75;
+var PLAYER_TINT_STRENGTH = 1;
+var PLAYER_EMISSIVE_STRENGTH = 0.45;
 function createPlayerLabel(name, colorHex) {
   const canvas = document.createElement("canvas");
   canvas.width = 256;
@@ -315,6 +316,10 @@ function applyPlayerIdentity(root, name, isSelf, reattachLabel) {
     const tint = (material) => {
       const copy = material.clone();
       if (copy.color) copy.color.lerp(target, PLAYER_TINT_STRENGTH);
+      if (copy.emissive) {
+        copy.emissive.copy(target);
+        copy.emissiveIntensity = PLAYER_EMISSIVE_STRENGTH;
+      }
       return copy;
     };
     child.material = Array.isArray(child.material) ? child.material.map(tint) : tint(child.material);

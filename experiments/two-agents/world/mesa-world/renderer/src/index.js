@@ -268,7 +268,10 @@ function createCompass(canvas) {
 
 // Two-agent experiment: Eko is red, Nova is blue.
 const PLAYER_COLORS = { eko: 0xe53935, nova: 0x1e5ee8 }
-const PLAYER_TINT_STRENGTH = 0.75
+const PLAYER_TINT_STRENGTH = 1.0
+// The models' texture maps multiply the colour (blue over the pink texture reads purple), so the tint
+// also sets an emissive glow in the player colour, which is added after the texture.
+const PLAYER_EMISSIVE_STRENGTH = 0.45
 
 function createPlayerLabel(name, colorHex) {
   const canvas = document.createElement('canvas')
@@ -304,6 +307,10 @@ function applyPlayerIdentity(root, name, isSelf, reattachLabel) {
     const tint = (material) => {
       const copy = material.clone()
       if (copy.color) copy.color.lerp(target, PLAYER_TINT_STRENGTH)
+      if (copy.emissive) {
+        copy.emissive.copy(target)
+        copy.emissiveIntensity = PLAYER_EMISSIVE_STRENGTH
+      }
       return copy
     }
     child.material = Array.isArray(child.material) ? child.material.map(tint) : tint(child.material)

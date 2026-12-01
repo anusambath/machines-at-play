@@ -28,7 +28,7 @@
  
  // Two-agent experiment: Eko is red, Nova is blue.
 -const PLAYER_COLORS = { eko: 0xe53935, nova: 0x1e5ee8 }
-+const PLAYER_COLORS = { eko: 0xe53935, nova: 0x1e5ee8, orin: 0x2e9e4f, sable: 0x8e44ad }
- const PLAYER_TINT_STRENGTH = 0.75
++const PLAYER_COLORS = { eko: 0xe53935, nova: 0x1e5ee8, orin: 0x2e9e4f, sable: 0x3a3f4b }
+ const PLAYER_TINT_STRENGTH = 1.0
  
  function createPlayerLabel(name, colorHex) {
