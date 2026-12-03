@@ -14,7 +14,7 @@ Windows. The one exception is the newcomer in branch 10.4, who runs on GPT-5.5 t
 | 2b | [Strangers on the island](#2b-strangers-on-the-island-branch-sessions) | How do they treat a newcomer, a competitive one, or one on another model? | same report, section *Strangers on the island* |
 
 **Reading the main report:** `report2.html` is a self-contained web page with figures. GitHub shows the source of
-HTML files in a private repo rather than rendering it, so open it from a clone (`reports/two-agents/report2.html`
+HTML files rather than rendering them, so open it from a clone (`reports/two-agents/report2.html`
 in any browser) or download the raw file. Section links below use its anchors, for example
 `report2.html#strangers`.
 
@@ -182,7 +182,9 @@ Restore the released runs (two-agents zips extract into `$DUO_RUNS_ROOT`, the ma
 python3 -m zipfile -e two-agents-sessions-06-10.zip "$(python3 lib/mapenv.py --get DUO_RUNS_ROOT)"
 ```
 
-## Credits
+## Licence and credits
+
+This repository's own code and reports are MIT-licensed, see [LICENSE](LICENSE).
 
 See [NOTICE](NOTICE). clawblox and Mesa World are MIT-licensed (Copyright (c) 2026 nacloos). The system
 prompt template and starting workspace in `experiments/*/materials/` come from the paper's materials.
