@@ -51,6 +51,9 @@ class ScrubTest(unittest.TestCase):
 
     def test_repo_url_allowlist(self):
         keep = "https://github.com/zqxuser/machines-at-play/blob/main/x.md?plain=1#L3"
+        pages = "https://zqxuser.github.io/machines-at-play/two-agents/report2.html"
+        self.assertEqual(self.sc.text(pages), pages)
+        self.assertEqual(self.sc.text("https://zqxuser.github.io/other/"), "https://user.github.io/other/")
         s = f"{keep} /home/zqxuser/x https://github.com/zqxuser/other-repo/ github.com/zqxuser/machines-at-play/"
         self.assertEqual(self.sc.text(s), f"{keep} /home/user/x https://github.com/user/other-repo/ "
                                           "github.com/user/machines-at-play/")

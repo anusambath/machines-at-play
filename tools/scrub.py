@@ -52,11 +52,12 @@ def load_terms(environ=None):
 
 
 REPO_URL = "https://github.com/{user}/machines-at-play/"
+PAGES_URL = "https://{user}.github.io/machines-at-play/"
 
 
 def allowed(terms):
-    """Exact strings that may contain private terms and are left alone (the repo's own GitHub URL)."""
-    return [REPO_URL.format(user=terms["user"])]
+    """Exact strings that may contain private terms and are left alone (the repo's own GitHub and Pages URLs)."""
+    return [REPO_URL.format(user=terms["user"]), PAGES_URL.format(user=terms["user"])]
 
 
 def replacement_table(terms):

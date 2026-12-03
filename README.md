@@ -13,10 +13,7 @@ Windows. The one exception is the newcomer in branch 10.4, who runs on GPT-5.5 t
 | 2 | [Two agents, one island](#2-two-agents-one-island) | What happens when two agents share the island and a memory? | [reports/two-agents/report2.html](reports/two-agents/report2.html) |
 | 2b | [Strangers on the island](#2b-strangers-on-the-island-branch-sessions) | How do they treat a newcomer, a competitive one, or one on another model? | same report, section *Strangers on the island* |
 
-**Reading the main report:** `report2.html` is a self-contained web page with figures. GitHub shows the source of
-HTML files rather than rendering them, so open it from a clone (`reports/two-agents/report2.html`
-in any browser) or download the raw file. Section links below use its anchors, for example
-`report2.html#strangers`.
+**Reading the main report:** it is published at <https://anusambath.github.io/machines-at-play/two-agents/report2.html>. Section links use its anchors, for example `report2.html#strangers`.
 
 ## 1. Machine-playing replication
 
